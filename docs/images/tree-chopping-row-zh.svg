@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="330" viewBox="0 0 540 330" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="540" height="330" fill="#ffffff"/>
+<rect x="60" y="70" width="420" height="84" fill="#9ccc78" rx="6"/>
+<line x1="144" y1="70" x2="144" y2="154" stroke="#8dbd69" stroke-width="1"/>
+<line x1="228" y1="70" x2="228" y2="154" stroke="#8dbd69" stroke-width="1"/>
+<line x1="312" y1="70" x2="312" y2="154" stroke="#8dbd69" stroke-width="1"/>
+<line x1="396" y1="70" x2="396" y2="154" stroke="#8dbd69" stroke-width="1"/>
+<circle cx="102.0" cy="112.0" r="39.48" fill="#3f7f31"/>
+<circle cx="91.92" cy="101.92" r="20.16" fill="#5a9a45"/>
+<circle cx="102.0" cy="112.0" r="9.24" fill="#7a5232"/>
+<rect x="145.5" y="71.5" width="81" height="81" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="229" y="71" width="82" height="82" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="270.0" y1="74" x2="270.0" y2="150" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="232" y1="112.0" x2="308" y2="112.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="313.5" y="71.5" width="81" height="81" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="438.0" cy="112.0" r="39.48" fill="#3f7f31"/>
+<circle cx="427.92" cy="101.92" r="20.16" fill="#5a9a45"/>
+<circle cx="438.0" cy="112.0" r="9.24" fill="#7a5232"/>
+<rect x="229" y="36" width="82" height="34" fill="#a9a8a3" opacity="0.45"/>
+<rect x="229" y="154" width="82" height="34" fill="#a9a8a3" opacity="0.45"/>
+<circle cx="270.0" cy="112.0" r="21.84" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<path d="M270.0,95.6 L279.8,115.3 L260.2,115.3 z" fill="#ffffff"/>
+<line x1="246.5" y1="112.0" x2="204.5" y2="112.0" stroke="#ea580c" stroke-width="5.0" marker-end="url(#ao)"/>
+<line x1="293.5" y1="112.0" x2="335.5" y2="112.0" stroke="#ea580c" stroke-width="5.0" marker-end="url(#ao)"/>
+<text x="221.3" y="92.0" font-size="15" fill="#ea580c" font-weight="bold" text-anchor="middle">A</text>
+<text x="318.7" y="92.0" font-size="15" fill="#ea580c" font-weight="bold" text-anchor="middle">D</text>
+<line x1="270.0" y1="66" x2="270.0" y2="30" stroke="#2563eb" stroke-width="3" marker-end="url(#ab)"/>
+<text x="284.0" y="24.0" font-size="14" fill="#2563eb" font-weight="bold" text-anchor="start">按 W 沿主路前进</text>
+<text x="102.0" y="214.0" font-size="16" fill="#1f2937" font-weight="bold" text-anchor="middle">树</text>
+<text x="102.0" y="234.0" font-size="12.5" fill="#4b5563" font-weight="normal" text-anchor="middle">紧贴砍树点</text>
+<text x="186.0" y="214.0" font-size="16" fill="#1f2937" font-weight="bold" text-anchor="middle">砍树点</text>
+<text x="186.0" y="234.0" font-size="12.5" fill="#4b5563" font-weight="normal" text-anchor="middle">米黄方砖</text>
+<text x="270.0" y="214.0" font-size="16" fill="#1f2937" font-weight="bold" text-anchor="middle">主路</text>
+<text x="270.0" y="234.0" font-size="12.5" fill="#4b5563" font-weight="normal" text-anchor="middle">一格宽</text>
+<text x="354.0" y="214.0" font-size="16" fill="#1f2937" font-weight="bold" text-anchor="middle">砍树点</text>
+<text x="354.0" y="234.0" font-size="12.5" fill="#4b5563" font-weight="normal" text-anchor="middle">米黄方砖</text>
+<text x="438.0" y="214.0" font-size="16" fill="#1f2937" font-weight="bold" text-anchor="middle">树</text>
+<text x="438.0" y="234.0" font-size="12.5" fill="#4b5563" font-weight="normal" text-anchor="middle">紧贴砍树点</text>
+<text x="270.0" y="276.0" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle">走到砍树点那一行时，按 A / D 走上砍树点，</text>
+<text x="270.0" y="298.0" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle">朝树挥斧 3 次、长按 F 拾取，再回到主路继续走。</text>
+</svg>

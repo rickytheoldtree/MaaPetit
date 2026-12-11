@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="590" viewBox="0 0 896 590" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="896" height="590" fill="#ffffff"/>
+<text x="28.0" y="34.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Common mistakes</text>
+<rect x="28" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="56" y1="56" x2="56" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="84" y1="56" x2="84" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="112" y1="56" x2="112" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="140" y1="56" x2="140" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="168" y1="56" x2="168" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="84" x2="196" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="112" x2="196" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="140" x2="196" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="168" x2="196" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="196" x2="196" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="85" y="57" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="60" x2="98.0" y2="80" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="70.0" x2="108" y2="70.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="88" x2="98.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="98.0" x2="108" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="116" x2="98.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="126.0" x2="108" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="144" x2="98.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="154.0" x2="108" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="172" x2="98.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="182.0" x2="108" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="200" x2="98.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="210.0" x2="108" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="141.5" y="113.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="182.0" cy="126.0" r="13.16" fill="#3f7f31"/>
+<circle cx="178.64" cy="122.64" r="6.72" fill="#5a9a45"/>
+<circle cx="182.0" cy="126.0" r="3.08" fill="#7a5232"/>
+<rect x="57.5" y="169.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="42.0" cy="182.0" r="13.16" fill="#3f7f31"/>
+<circle cx="38.64" cy="178.64" r="6.72" fill="#5a9a45"/>
+<circle cx="42.0" cy="182.0" r="3.08" fill="#7a5232"/>
+<path d="M117.6,117.6 L134.4,134.4 M134.4,117.6 L117.6,134.4" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="32.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="32.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="112.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Grass between the</text>
+<text x="112.0" y="265.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">chop tile and the road</text>
+<text x="112.0" y="284.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ never chopped</text>
+<rect x="252" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="280" y1="56" x2="280" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="308" y1="56" x2="308" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="336" y1="56" x2="336" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="364" y1="56" x2="364" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="392" y1="56" x2="392" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="84" x2="420" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="112" x2="420" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="140" x2="420" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="168" x2="420" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="196" x2="420" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="309" y="57" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="60" x2="322.0" y2="80" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="70.0" x2="332" y2="70.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="337" y="57" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="350.0" y1="60" x2="350.0" y2="80" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="340" y1="70.0" x2="360" y2="70.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="88" x2="322.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="98.0" x2="332" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="337" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="350.0" y1="88" x2="350.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="340" y1="98.0" x2="360" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="116" x2="322.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="126.0" x2="332" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="337" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="350.0" y1="116" x2="350.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="340" y1="126.0" x2="360" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="144" x2="322.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="154.0" x2="332" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="337" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="350.0" y1="144" x2="350.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="340" y1="154.0" x2="360" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="172" x2="322.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="182.0" x2="332" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="337" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="350.0" y1="172" x2="350.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="340" y1="182.0" x2="360" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="200" x2="322.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="210.0" x2="332" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="337" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="350.0" y1="200" x2="350.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="340" y1="210.0" x2="360" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="281.5" y="113.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="266.0" cy="126.0" r="13.16" fill="#3f7f31"/>
+<circle cx="262.64" cy="122.64" r="6.72" fill="#5a9a45"/>
+<circle cx="266.0" cy="126.0" r="3.08" fill="#7a5232"/>
+<rect x="365.5" y="141.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="406.0" cy="154.0" r="13.16" fill="#3f7f31"/>
+<circle cx="402.64" cy="150.64" r="6.72" fill="#5a9a45"/>
+<circle cx="406.0" cy="154.0" r="3.08" fill="#7a5232"/>
+<rect x="305" y="53" width="62" height="174" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="256.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="256.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="336.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Road laid</text>
+<text x="336.0" y="265.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">2 tiles wide</text>
+<text x="336.0" y="284.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ not supported</text>
+<rect x="476" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="504" y1="56" x2="504" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="532" y1="56" x2="532" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="560" y1="56" x2="560" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="588" y1="56" x2="588" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="616" y1="56" x2="616" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="84" x2="644" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="112" x2="644" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="140" x2="644" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="168" x2="644" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="196" x2="644" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="533" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="116" x2="546.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="126.0" x2="556" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="144" x2="546.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="154.0" x2="556" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="172" x2="546.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="182.0" x2="556" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="200" x2="546.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="210.0" x2="556" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="477" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="490.0" y1="116" x2="490.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="480" y1="126.0" x2="500" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="505" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="518.0" y1="116" x2="518.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="508" y1="126.0" x2="528" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="116" x2="546.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="126.0" x2="556" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="561" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="574.0" y1="116" x2="574.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="564" y1="126.0" x2="584" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="589" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="602.0" y1="116" x2="602.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="592" y1="126.0" x2="612" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="617" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="630.0" y1="116" x2="630.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="620" y1="126.0" x2="640" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="561.5" y="169.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="602.0" cy="182.0" r="13.16" fill="#3f7f31"/>
+<circle cx="598.64" cy="178.64" r="6.72" fill="#5a9a45"/>
+<circle cx="602.0" cy="182.0" r="3.08" fill="#7a5232"/>
+<rect x="501" y="81" width="90" height="90" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="480.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="480.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="560.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Road with a fork</text>
+<text x="560.0" y="265.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ not supported, may go wrong</text>
+<rect x="700" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="728" y1="56" x2="728" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="756" y1="56" x2="756" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="784" y1="56" x2="784" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="812" y1="56" x2="812" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="840" y1="56" x2="840" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="84" x2="868" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="112" x2="868" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="140" x2="868" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="168" x2="868" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="196" x2="868" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="729" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="742.0" y1="88" x2="742.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="732" y1="98.0" x2="752" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="729" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="742.0" y1="172" x2="742.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="732" y1="182.0" x2="752" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="757" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="88" x2="770.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="98.0" x2="780" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="757" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="172" x2="770.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="182.0" x2="780" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="785" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="798.0" y1="88" x2="798.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="788" y1="98.0" x2="808" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="785" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="798.0" y1="172" x2="798.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="788" y1="182.0" x2="808" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="813" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="826.0" y1="88" x2="826.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="816" y1="98.0" x2="836" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="813" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="826.0" y1="172" x2="826.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="816" y1="182.0" x2="836" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="729" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="742.0" y1="116" x2="742.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="732" y1="126.0" x2="752" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="813" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="826.0" y1="116" x2="826.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="816" y1="126.0" x2="836" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="729" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="742.0" y1="144" x2="742.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="732" y1="154.0" x2="752" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="813" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="826.0" y1="144" x2="826.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="816" y1="154.0" x2="836" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<polyline points="747.6,182.0 747.6,103.6 820.4,103.6" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ab)" opacity="0.9"/>
+<rect x="725" y="81" width="118" height="118" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="704.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="704.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="784.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Road closed into</text>
+<text x="784.0" y="265.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">a loop</text>
+<text x="784.0" y="284.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ no end; runs until the step limit</text>
+<rect x="28" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="56" y1="328" x2="56" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="84" y1="328" x2="84" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="112" y1="328" x2="112" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="140" y1="328" x2="140" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="168" y1="328" x2="168" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="356" x2="196" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="384" x2="196" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="412" x2="196" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="440" x2="196" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="468" x2="196" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="85" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="332" x2="98.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="342.0" x2="108" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="360" x2="98.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="370.0" x2="108" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="388" x2="98.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="398.0" x2="108" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="416" x2="98.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="426.0" x2="108" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="444" x2="98.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="454.0" x2="108" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="472" x2="98.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="482.0" x2="108" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="113.5" y="385.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="113.5" y="413.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="154.0" cy="398.0" r="13.16" fill="#3f7f31"/>
+<circle cx="150.64" cy="394.64" r="6.72" fill="#5a9a45"/>
+<circle cx="154.0" cy="398.0" r="3.08" fill="#7a5232"/>
+<circle cx="154.0" cy="426.0" r="13.16" fill="#3f7f31"/>
+<circle cx="150.64" cy="422.64" r="6.72" fill="#5a9a45"/>
+<circle cx="154.0" cy="426.0" r="3.08" fill="#7a5232"/>
+<rect x="57.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="42.0" cy="454.0" r="13.16" fill="#3f7f31"/>
+<circle cx="38.64" cy="450.64" r="6.72" fill="#5a9a45"/>
+<circle cx="42.0" cy="454.0" r="3.08" fill="#7a5232"/>
+<rect x="109" y="381" width="34" height="62" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="32.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="32.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="112.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Two chop tiles touching</text>
+<text x="112.0" y="537.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">on the same side</text>
+<text x="112.0" y="556.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ read as one, only one tree</text>
+<rect x="252" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="280" y1="328" x2="280" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="308" y1="328" x2="308" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="336" y1="328" x2="336" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="364" y1="328" x2="364" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="392" y1="328" x2="392" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="356" x2="420" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="384" x2="420" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="412" x2="420" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="440" x2="420" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="252" y1="468" x2="420" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="309" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="332" x2="322.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="342.0" x2="332" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="360" x2="322.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="370.0" x2="332" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="388" x2="322.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="398.0" x2="332" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="416" x2="322.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="426.0" x2="332" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="444" x2="322.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="454.0" x2="332" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="309" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="322.0" y1="472" x2="322.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="312" y1="482.0" x2="332" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="337.5" y="385.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="406.0" cy="398.0" r="13.16" fill="#3f7f31"/>
+<circle cx="402.64" cy="394.64" r="6.72" fill="#5a9a45"/>
+<circle cx="406.0" cy="398.0" r="3.08" fill="#7a5232"/>
+<path d="M369.6,389.6 L386.4,406.4 M386.4,389.6 L369.6,406.4" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="256.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="256.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="336.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Tree not touching</text>
+<text x="336.0" y="537.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">its chop tile</text>
+<text x="336.0" y="556.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ walks past, can't reach it</text>
+<rect x="476" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="504" y1="328" x2="504" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="532" y1="328" x2="532" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="560" y1="328" x2="560" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="588" y1="328" x2="588" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="616" y1="328" x2="616" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="356" x2="644" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="384" x2="644" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="412" x2="644" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="440" x2="644" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="476" y1="468" x2="644" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="533" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="332" x2="546.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="342.0" x2="556" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="360" x2="546.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="370.0" x2="556" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="388" x2="546.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="398.0" x2="556" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="416" x2="546.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="426.0" x2="556" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="444" x2="546.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="454.0" x2="556" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="533" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="546.0" y1="472" x2="546.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="536" y1="482.0" x2="556" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="561" y="357" width="26" height="26" fill="#b3b2ad" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="574.0" y1="360" x2="574.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="564" y1="370.0" x2="584" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="589" y="357" width="26" height="26" fill="#b3b2ad" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="602.0" y1="360" x2="602.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="592" y1="370.0" x2="612" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="477.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="589.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="617.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="505.5" y="385.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="490.0" cy="398.0" r="13.16" fill="#3f7f31"/>
+<circle cx="486.64" cy="394.64" r="6.72" fill="#5a9a45"/>
+<circle cx="490.0" cy="398.0" r="3.08" fill="#7a5232"/>
+<rect x="557" y="353" width="62" height="34" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<rect x="585" y="437" width="62" height="34" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="480.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="480.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="560.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Same-color tiles or</text>
+<text x="560.0" y="537.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">decor beside the road</text>
+<text x="560.0" y="556.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ read as road or chop tile</text>
+<rect x="700" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="728" y1="328" x2="728" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="756" y1="328" x2="756" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="784" y1="328" x2="784" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="812" y1="328" x2="812" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="840" y1="328" x2="840" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="356" x2="868" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="384" x2="868" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="412" x2="868" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="440" x2="868" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="700" y1="468" x2="868" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="757" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="332" x2="770.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="342.0" x2="780" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="757" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="360" x2="770.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="370.0" x2="780" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="757" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="388" x2="770.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="398.0" x2="780" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="757" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="416" x2="770.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="426.0" x2="780" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="757" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="444" x2="770.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="454.0" x2="780" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="757" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="770.0" y1="472" x2="770.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="760" y1="482.0" x2="780" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="756" y="426.0" width="28" height="70.0" fill="#ffffff" opacity="0.55"/>
+<polyline points="770.0,414.8 770.0,347.6" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ab)" opacity="0.9"/>
+<circle cx="770.0" cy="426.0" r="7.28" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<path d="M770.0,420.5 L773.3,427.1 L766.7,427.1 z" fill="#ffffff"/>
+<rect x="729.5" y="357.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="714.0" cy="370.0" r="13.16" fill="#3f7f31"/>
+<circle cx="710.64" cy="366.64" r="6.72" fill="#5a9a45"/>
+<circle cx="714.0" cy="370.0" r="3.08" fill="#7a5232"/>
+<rect x="785.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="826.0" cy="454.0" r="13.16" fill="#3f7f31"/>
+<circle cx="822.64" cy="450.64" r="6.72" fill="#5a9a45"/>
+<circle cx="826.0" cy="454.0" r="3.08" fill="#7a5232"/>
+<path d="M761.6,468.0 L778.4,484.79999999999995 M778.4,468.0 L761.6,484.79999999999995" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="704.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="704.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="784.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">Starting in the</text>
+<text x="784.0" y="537.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">middle of the road</text>
+<text x="784.0" y="556.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ walks one way only</text>
+</svg>

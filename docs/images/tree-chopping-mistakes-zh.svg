@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="590" viewBox="0 0 860 590" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker></defs>
+<rect width="860" height="590" fill="#ffffff"/>
+<text x="28.0" y="34.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">常见错误摆法</text>
+<rect x="28" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="56" y1="56" x2="56" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="84" y1="56" x2="84" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="112" y1="56" x2="112" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="140" y1="56" x2="140" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="168" y1="56" x2="168" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="84" x2="196" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="112" x2="196" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="140" x2="196" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="168" x2="196" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="196" x2="196" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="85" y="57" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="60" x2="98.0" y2="80" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="70.0" x2="108" y2="70.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="88" x2="98.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="98.0" x2="108" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="116" x2="98.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="126.0" x2="108" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="144" x2="98.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="154.0" x2="108" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="172" x2="98.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="182.0" x2="108" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="200" x2="98.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="210.0" x2="108" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="141.5" y="113.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="182.0" cy="126.0" r="13.16" fill="#3f7f31"/>
+<circle cx="178.64" cy="122.64" r="6.72" fill="#5a9a45"/>
+<circle cx="182.0" cy="126.0" r="3.08" fill="#7a5232"/>
+<rect x="57.5" y="169.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="42.0" cy="182.0" r="13.16" fill="#3f7f31"/>
+<circle cx="38.64" cy="178.64" r="6.72" fill="#5a9a45"/>
+<circle cx="42.0" cy="182.0" r="3.08" fill="#7a5232"/>
+<path d="M117.6,117.6 L134.4,134.4 M134.4,117.6 L117.6,134.4" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="32.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="32.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="112.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">砍树点和主路之间</text>
+<text x="112.0" y="265.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">隔了一格草</text>
+<text x="112.0" y="284.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 不会去砍</text>
+<rect x="240" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="268" y1="56" x2="268" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="296" y1="56" x2="296" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="324" y1="56" x2="324" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="352" y1="56" x2="352" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="380" y1="56" x2="380" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="84" x2="408" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="112" x2="408" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="140" x2="408" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="168" x2="408" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="196" x2="408" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="297" y="57" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="60" x2="310.0" y2="80" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="70.0" x2="320" y2="70.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="325" y="57" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="338.0" y1="60" x2="338.0" y2="80" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="328" y1="70.0" x2="348" y2="70.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="88" x2="310.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="98.0" x2="320" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="325" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="338.0" y1="88" x2="338.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="328" y1="98.0" x2="348" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="116" x2="310.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="126.0" x2="320" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="325" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="338.0" y1="116" x2="338.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="328" y1="126.0" x2="348" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="144" x2="310.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="154.0" x2="320" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="325" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="338.0" y1="144" x2="338.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="328" y1="154.0" x2="348" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="172" x2="310.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="182.0" x2="320" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="325" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="338.0" y1="172" x2="338.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="328" y1="182.0" x2="348" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="200" x2="310.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="210.0" x2="320" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="325" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="338.0" y1="200" x2="338.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="328" y1="210.0" x2="348" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="269.5" y="113.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="254.0" cy="126.0" r="13.16" fill="#3f7f31"/>
+<circle cx="250.64" cy="122.64" r="6.72" fill="#5a9a45"/>
+<circle cx="254.0" cy="126.0" r="3.08" fill="#7a5232"/>
+<rect x="353.5" y="141.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="394.0" cy="154.0" r="13.16" fill="#3f7f31"/>
+<circle cx="390.64" cy="150.64" r="6.72" fill="#5a9a45"/>
+<circle cx="394.0" cy="154.0" r="3.08" fill="#7a5232"/>
+<rect x="293" y="53" width="62" height="174" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="244.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="244.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="324.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">主路铺成两格宽</text>
+<text x="324.0" y="265.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 不支持</text>
+<rect x="452" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="480" y1="56" x2="480" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="508" y1="56" x2="508" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="536" y1="56" x2="536" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="564" y1="56" x2="564" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="592" y1="56" x2="592" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="84" x2="620" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="112" x2="620" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="140" x2="620" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="168" x2="620" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="196" x2="620" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="509" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="116" x2="522.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="126.0" x2="532" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="144" x2="522.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="154.0" x2="532" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="172" x2="522.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="182.0" x2="532" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="197" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="200" x2="522.0" y2="220" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="210.0" x2="532" y2="210.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="453" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="466.0" y1="116" x2="466.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="456" y1="126.0" x2="476" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="481" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="494.0" y1="116" x2="494.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="484" y1="126.0" x2="504" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="116" x2="522.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="126.0" x2="532" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="537" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="550.0" y1="116" x2="550.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="540" y1="126.0" x2="560" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="565" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="578.0" y1="116" x2="578.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="568" y1="126.0" x2="588" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="593" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="606.0" y1="116" x2="606.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="596" y1="126.0" x2="616" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="537.5" y="169.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="578.0" cy="182.0" r="13.16" fill="#3f7f31"/>
+<circle cx="574.64" cy="178.64" r="6.72" fill="#5a9a45"/>
+<circle cx="578.0" cy="182.0" r="3.08" fill="#7a5232"/>
+<rect x="477" y="81" width="90" height="90" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="456.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="456.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="536.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">路上有岔口</text>
+<text x="536.0" y="265.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 不支持，可能走错</text>
+<rect x="664" y="56" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="692" y1="56" x2="692" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="720" y1="56" x2="720" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="748" y1="56" x2="748" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="776" y1="56" x2="776" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="804" y1="56" x2="804" y2="224" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="84" x2="832" y2="84" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="112" x2="832" y2="112" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="140" x2="832" y2="140" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="168" x2="832" y2="168" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="196" x2="832" y2="196" stroke="#8dbd69" stroke-width="1"/>
+<rect x="693" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="706.0" y1="88" x2="706.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="696" y1="98.0" x2="716" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="693" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="706.0" y1="172" x2="706.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="696" y1="182.0" x2="716" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="721" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="88" x2="734.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="98.0" x2="744" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="721" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="172" x2="734.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="182.0" x2="744" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="749" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="762.0" y1="88" x2="762.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="752" y1="98.0" x2="772" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="749" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="762.0" y1="172" x2="762.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="752" y1="182.0" x2="772" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="777" y="85" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="790.0" y1="88" x2="790.0" y2="108" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="780" y1="98.0" x2="800" y2="98.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="777" y="169" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="790.0" y1="172" x2="790.0" y2="192" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="780" y1="182.0" x2="800" y2="182.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="693" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="706.0" y1="116" x2="706.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="696" y1="126.0" x2="716" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="777" y="113" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="790.0" y1="116" x2="790.0" y2="136" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="780" y1="126.0" x2="800" y2="126.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="693" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="706.0" y1="144" x2="706.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="696" y1="154.0" x2="716" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="777" y="141" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="790.0" y1="144" x2="790.0" y2="164" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="780" y1="154.0" x2="800" y2="154.0" stroke="#c4c3be" stroke-width="1.5"/>
+<polyline points="711.6,182.0 711.6,103.6 784.4,103.6" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ab)" opacity="0.9"/>
+<rect x="689" y="81" width="118" height="118" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="668.0" cy="60.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="668.0" y="64.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="748.0" y="246.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">路首尾相连成一圈</text>
+<text x="748.0" y="265.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 没有终点，走到步数上限才停</text>
+<rect x="28" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="56" y1="328" x2="56" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="84" y1="328" x2="84" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="112" y1="328" x2="112" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="140" y1="328" x2="140" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="168" y1="328" x2="168" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="356" x2="196" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="384" x2="196" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="412" x2="196" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="440" x2="196" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="28" y1="468" x2="196" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="85" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="332" x2="98.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="342.0" x2="108" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="360" x2="98.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="370.0" x2="108" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="388" x2="98.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="398.0" x2="108" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="416" x2="98.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="426.0" x2="108" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="444" x2="98.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="454.0" x2="108" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="85" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="98.0" y1="472" x2="98.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="88" y1="482.0" x2="108" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="113.5" y="385.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="113.5" y="413.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="154.0" cy="398.0" r="13.16" fill="#3f7f31"/>
+<circle cx="150.64" cy="394.64" r="6.72" fill="#5a9a45"/>
+<circle cx="154.0" cy="398.0" r="3.08" fill="#7a5232"/>
+<circle cx="154.0" cy="426.0" r="13.16" fill="#3f7f31"/>
+<circle cx="150.64" cy="422.64" r="6.72" fill="#5a9a45"/>
+<circle cx="154.0" cy="426.0" r="3.08" fill="#7a5232"/>
+<rect x="57.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="42.0" cy="454.0" r="13.16" fill="#3f7f31"/>
+<circle cx="38.64" cy="450.64" r="6.72" fill="#5a9a45"/>
+<circle cx="42.0" cy="454.0" r="3.08" fill="#7a5232"/>
+<rect x="109" y="381" width="34" height="62" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="32.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="32.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="112.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">同一侧两个砍树点</text>
+<text x="112.0" y="537.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">紧挨着</text>
+<text x="112.0" y="556.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 连成一块，只砍一棵</text>
+<rect x="240" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="268" y1="328" x2="268" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="296" y1="328" x2="296" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="324" y1="328" x2="324" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="352" y1="328" x2="352" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="380" y1="328" x2="380" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="356" x2="408" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="384" x2="408" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="412" x2="408" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="440" x2="408" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="240" y1="468" x2="408" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="297" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="332" x2="310.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="342.0" x2="320" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="360" x2="310.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="370.0" x2="320" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="388" x2="310.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="398.0" x2="320" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="416" x2="310.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="426.0" x2="320" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="444" x2="310.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="454.0" x2="320" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="297" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="310.0" y1="472" x2="310.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="300" y1="482.0" x2="320" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="325.5" y="385.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="394.0" cy="398.0" r="13.16" fill="#3f7f31"/>
+<circle cx="390.64" cy="394.64" r="6.72" fill="#5a9a45"/>
+<circle cx="394.0" cy="398.0" r="3.08" fill="#7a5232"/>
+<path d="M357.6,389.6 L374.4,406.4 M374.4,389.6 L357.6,406.4" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="244.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="244.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="324.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">树没贴着砍树点</text>
+<text x="324.0" y="537.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 人会走过头，砍不到</text>
+<rect x="452" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="480" y1="328" x2="480" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="508" y1="328" x2="508" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="536" y1="328" x2="536" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="564" y1="328" x2="564" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="592" y1="328" x2="592" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="356" x2="620" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="384" x2="620" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="412" x2="620" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="440" x2="620" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="452" y1="468" x2="620" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="509" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="332" x2="522.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="342.0" x2="532" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="360" x2="522.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="370.0" x2="532" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="388" x2="522.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="398.0" x2="532" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="416" x2="522.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="426.0" x2="532" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="444" x2="522.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="454.0" x2="532" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="509" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="522.0" y1="472" x2="522.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="512" y1="482.0" x2="532" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="537" y="357" width="26" height="26" fill="#b3b2ad" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="550.0" y1="360" x2="550.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="540" y1="370.0" x2="560" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="565" y="357" width="26" height="26" fill="#b3b2ad" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="578.0" y1="360" x2="578.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="568" y1="370.0" x2="588" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="453.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="565.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="593.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<rect x="481.5" y="385.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="466.0" cy="398.0" r="13.16" fill="#3f7f31"/>
+<circle cx="462.64" cy="394.64" r="6.72" fill="#5a9a45"/>
+<circle cx="466.0" cy="398.0" r="3.08" fill="#7a5232"/>
+<rect x="533" y="353" width="62" height="34" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<rect x="561" y="437" width="62" height="34" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4" rx="6"/>
+<circle cx="456.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="456.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="536.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">路边铺了同色的</text>
+<text x="536.0" y="537.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">地砖或装饰</text>
+<text x="536.0" y="556.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 被当成路或砍树点</text>
+<rect x="664" y="328" width="168" height="168" fill="#9ccc78" rx="6"/>
+<line x1="692" y1="328" x2="692" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="720" y1="328" x2="720" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="748" y1="328" x2="748" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="776" y1="328" x2="776" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="804" y1="328" x2="804" y2="496" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="356" x2="832" y2="356" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="384" x2="832" y2="384" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="412" x2="832" y2="412" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="440" x2="832" y2="440" stroke="#8dbd69" stroke-width="1"/>
+<line x1="664" y1="468" x2="832" y2="468" stroke="#8dbd69" stroke-width="1"/>
+<rect x="721" y="329" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="332" x2="734.0" y2="352" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="342.0" x2="744" y2="342.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="721" y="357" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="360" x2="734.0" y2="380" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="370.0" x2="744" y2="370.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="721" y="385" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="388" x2="734.0" y2="408" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="398.0" x2="744" y2="398.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="721" y="413" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="416" x2="734.0" y2="436" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="426.0" x2="744" y2="426.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="721" y="441" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="444" x2="734.0" y2="464" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="454.0" x2="744" y2="454.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="721" y="469" width="26" height="26" fill="#a9a8a3" stroke="#8f8e89" stroke-width="1.5" rx="2"/>
+<line x1="734.0" y1="472" x2="734.0" y2="492" stroke="#c4c3be" stroke-width="1.5"/>
+<line x1="724" y1="482.0" x2="744" y2="482.0" stroke="#c4c3be" stroke-width="1.5"/>
+<rect x="720" y="426.0" width="28" height="70.0" fill="#ffffff" opacity="0.55"/>
+<polyline points="734.0,414.8 734.0,347.6" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#ab)" opacity="0.9"/>
+<circle cx="734.0" cy="426.0" r="7.28" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<path d="M734.0,420.5 L737.3,427.1 L730.7,427.1 z" fill="#ffffff"/>
+<rect x="693.5" y="357.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="678.0" cy="370.0" r="13.16" fill="#3f7f31"/>
+<circle cx="674.64" cy="366.64" r="6.72" fill="#5a9a45"/>
+<circle cx="678.0" cy="370.0" r="3.08" fill="#7a5232"/>
+<rect x="749.5" y="441.5" width="25" height="25" fill="#e6b96f" stroke="#c79650" stroke-width="2" rx="2"/>
+<circle cx="790.0" cy="454.0" r="13.16" fill="#3f7f31"/>
+<circle cx="786.64" cy="450.64" r="6.72" fill="#5a9a45"/>
+<circle cx="790.0" cy="454.0" r="3.08" fill="#7a5232"/>
+<path d="M725.6,468.0 L742.4,484.79999999999995 M742.4,468.0 L725.6,484.79999999999995" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="668.0" cy="332.0" r="12" fill="#1f2937" stroke="#ffffff" stroke-width="2"/>
+<text x="668.0" y="336.6" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="748.0" y="518.0" font-size="13.5" fill="#1f2937" font-weight="bold" text-anchor="middle">站在路中间启动</text>
+<text x="748.0" y="537.0" font-size="13" fill="#dc2626" font-weight="normal" text-anchor="middle">→ 只往一个方向走</text>
+</svg>
