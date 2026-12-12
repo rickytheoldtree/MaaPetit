@@ -246,6 +246,23 @@ class LineRouteVisionTests(unittest.TestCase):
         self.assertEqual(parse_sun_hours("abc", "16:00"), (7.0, 16.0, False))
         self.assertEqual(parse_sun_hours("07:00", "24:00"), (7.0, 16.0, False))
 
+    def test_daylight_option_rejects_a_day_or_night_shorter_than_the_game_allows(self) -> None:
+        # The game keeps day and night each at least 6 hours.
+        self.assertEqual(parse_sun_hours("06:00", "12:00"), (6.0, 12.0, True))
+        self.assertEqual(parse_sun_hours("03:00", "21:00"), (3.0, 21.0, True))
+        self.assertEqual(parse_sun_hours("10:00", "14:00"), (7.0, 16.0, False))  # A 4-hour day.
+        self.assertEqual(parse_sun_hours("02:00", "22:00"), (7.0, 16.0, False))  # A 4-hour night.
+        # Had a short day got through, the small hours would wrap back into dusk: read it as the default instead.
+        self.assertEqual(model_hour(23.0, 10.0, 14.0), 23.0)
+        self.assertFalse(line_light(23.0, 10.0, 14.0).dusk)
+
+    def test_daylight_option_rejects_hours_or_minutes_out_of_range(self) -> None:
+        self.assertEqual(parse_sun_hours("07:90", "16:00"), (7.0, 16.0, False))
+        self.assertEqual(parse_sun_hours("07:00", "16:60"), (7.0, 16.0, False))
+        self.assertEqual(parse_sun_hours("25:00", "16:00"), (7.0, 16.0, False))
+        self.assertEqual(parse_sun_hours("-1:00", "16:00"), (7.0, 16.0, False))
+        self.assertEqual(parse_sun_hours("06:30", "17:45"), (6.5, 17.75, True))
+
     def test_dusk_counts_night_sand_but_not_a_crown_edge_in_the_warm_night_window(self) -> None:
         def patch_hsv(h: int, s: int, v: int) -> np.ndarray:
             hsv = np.zeros((720, 1280, 3), np.uint8)

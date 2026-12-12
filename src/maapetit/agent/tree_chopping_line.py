@@ -144,6 +144,9 @@ TASK_INLINE_DX = 40.0
 # sunrise with the sunrise.
 GAME_DEFAULT_SUNRISE_H = 7.0
 GAME_DEFAULT_SUNSET_H = 16.0
+# The game keeps day and night each at least this long, so a setting outside it is a typo (with a shorter
+# day, `model_hour` would wrap the small hours back into dusk or day).
+GAME_MIN_DAY_PART_H = 6.0
 # Hours after sunset that follow the sunset: dusk and the early night. Past them the hours count back from the
 # sunrise, so a setting other than the default jumps at that hour, from one dark hour to another.
 EVENING_SPAN_H = 6.0
@@ -231,11 +234,14 @@ class LineLight:
 
 
 def parse_clock_hour(value: object, default: float) -> float:
-    """Hour of day from an option value: `"07:00"`, `"7"`, `7` or `7.5`; `default` when unreadable."""
+    """Hour of day from an option value: `"07:00"`, `"7"`, `7` or `7.5`; `default` when unreadable or out of
+    range (hours 0-23, minutes 0-59: `"07:90"` is a typo, not 08:30)."""
     try:
         if isinstance(value, str) and ":" in value:
-            hh, mm = value.strip().split(":", 1)
-            hour = int(hh) + int(mm) / 60.0
+            hh, mm = (int(part) for part in value.strip().split(":", 1))
+            if not (0 <= hh < 24 and 0 <= mm < 60):
+                return default
+            hour = hh + mm / 60.0
         elif isinstance(value, (str, int, float)) and not isinstance(value, bool):
             hour = float(value)
         else:
@@ -246,16 +252,22 @@ def parse_clock_hour(value: object, default: float) -> float:
 
 
 def parse_sun_hours(sunrise: object, sunset: object) -> tuple[float, float, bool]:
-    """`(sunrise, sunset, ok)` from the task option; the game default (and `ok = False`) when unreadable or
-    when the sun would not rise before it sets. Missing values (an old config) are the default, not an error."""
+    """`(sunrise, sunset, ok)` from the task option; the game default (and `ok = False`) when unreadable, or
+    when day or night would be shorter than `GAME_MIN_DAY_PART_H` (sunset before sunrise included). Missing
+    values (an old config) are the default, not an error."""
     default = (GAME_DEFAULT_SUNRISE_H, GAME_DEFAULT_SUNSET_H, True)
     if sunrise in (None, "") and sunset in (None, ""):
         return default
     rise = parse_clock_hour(sunrise, -1.0)
     set_ = parse_clock_hour(sunset, -1.0)
-    if rise < 0.0 or set_ < 0.0 or not rise < set_:
+    if rise < 0.0 or set_ < 0.0 or not _sun_hours_valid(rise, set_):
         return GAME_DEFAULT_SUNRISE_H, GAME_DEFAULT_SUNSET_H, False
     return rise, set_, True
+
+
+def _sun_hours_valid(sunrise: float, sunset: float) -> bool:
+    day = sunset - sunrise
+    return 0.0 <= sunrise < sunset < 24.0 and GAME_MIN_DAY_PART_H <= day <= 24.0 - GAME_MIN_DAY_PART_H
 
 
 def model_hour(
@@ -263,7 +275,7 @@ def model_hour(
 ) -> float:
     """`hour` (server time) moved onto the default 07:00-16:00 clock the light model is measured on."""
     h = hour % 24.0
-    if not 0.0 <= sunrise < sunset < 24.0:
+    if not _sun_hours_valid(sunrise, sunset):  # Not a setting the game allows: read it as the default.
         return h
     if sunrise <= h <= sunset:
         span = (GAME_DEFAULT_SUNSET_H - GAME_DEFAULT_SUNRISE_H) / (sunset - sunrise)

@@ -2461,8 +2461,8 @@ class TreeChoppingAction(CustomAction):
             sunrise, sunset, sun_ok = parse_sun_hours(params.get("sunrise"), params.get("sunset"))
             if not sun_ok:
                 runtime.log(
-                    f"游戏日照设置无效（日出 {params.get('sunrise')!s}，日落 {params.get('sunset')!s}），"
-                    "按游戏默认日出 07:00、日落 16:00 识别。"
+                    f"游戏日照设置无效（日出 {params.get('sunrise')!s}，日落 {params.get('sunset')!s}；"
+                    "日落要晚于日出，白昼和夜晚都至少 6 小时），按游戏默认日出 07:00、日落 16:00 识别。"
                 )
             line_kwargs = {"sunrise_h": sunrise, "sunset_h": sunset}
         pickup_hold_s = max(0.20, float(params.get("pickup_hold_s", DEFAULT_PICKUP_HOLD_S)))
