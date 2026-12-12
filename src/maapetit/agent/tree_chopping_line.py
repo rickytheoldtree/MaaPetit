@@ -121,10 +121,11 @@ TASK_INLINE_DX = 40.0
 
 # --- Light through the game's day (server time, UTC+8) ------------------------------------------------
 # The sun follows the server clock: `sun_level` is the height of its arc, 0 from sunset to sunrise, 1 at noon.
-# Sunrise and sunset are not measured yet (no frames between 01:00-09:00 or 11:40-21:00): 06:00 / 18:00.
+# The game's sun is down by about 17:00 (12-12 frames, 16:57-17:06); sunrise is not measured yet (no frames
+# between 01:00 and 09:00): 06:00.
 GAME_UTC_OFFSET_H = 8
 SUNRISE_H = 6.0
-SUNSET_H = 18.0
+SUNSET_H = 17.0
 # Sunlit soil beside the line (98th percentile V) climbs toward noon: 09:24 173, 10:23 178, 11:14 186,
 # ~11:32 189, i.e. V = 116 + 74 * sun. The brown-soil ceiling keeps a 12 px margin over that, and never drops
 # below `SOIL_BROWN_V_MAX` (checked over every case, day and night).
@@ -137,25 +138,24 @@ SOIL_SUNLIT_S_MIN = 150
 # slides from `TASK_DAY_V_MIN` down to `TASK_TWILIGHT_V_MIN` at the horizon.
 SUN_FULL = 0.75
 TASK_TWILIGHT_V_MIN = 100
-# ...and turns a deeper orange: 12-12 16:07 (sun 0.47) the sand read S 143-174 (10th-90th, H 16-19), up from
+# ...and turns a deeper orange: 12-12 16:07 (sun 0.25) the sand read S 143-174 (10th-90th, H 16-19), up from
 # 113-149 at noon, so every tile fell over the noon cap and none was chopped. The soil beside it rose as well
 # (S 176-197 in the sun, H 13-15). Below `SUN_FULL` the cap climbs with the same dimming: +18 at 16:07, the
-# hour this was measured at (in the afternoon `SAND_AFTERNOON` takes over from there).
-TASK_LOW_SUN_S_RISE = 50
+# hour this was measured at (from there `SAND_AFTERNOON` takes over).
+TASK_LOW_SUN_S_RISE = 27
 # Toward the evening the sand's hue drops as well (16:07 H 16-19, 16:57 H 8-11): between the rows of
 # `SAND_AFTERNOON` (`hour, H lo, H hi, S max, V min`) each limit runs on a straight line.
 SAND_AFTERNOON: tuple[tuple[float, int, int, int, int], ...] = (
-    (16.12, 7, 25, 173, 119),
+    (16.10, 7, 25, 173, 119),
     (16.95, 6, 13, 160, 122),
 )
-# Dusk (the game's sun is down by about 17:00, an hour before `SUNSET_H`): the yellow flower grass (H 15-24,
+# Dusk (from the sun's setting, `SUNSET_H`): the yellow flower grass (H 15-24,
 # S 128-172) is what the day window then catches, while the sand turns red-pink, two ways (12-12, server time):
 #   still lit    16:57 H 8-11 S 147-157 V 133-172;  17:04 H 7-10 S 130-146 V 113-178
 #   in shade     17:01 H 4-6  S 102-110 V 112-126;  17:06 H 4-7  S 89-101  V 82-122
 # The road beside it: lit H 3-8 S 124-169 V 85-136, in shade H 1-4 S 114-180 V 55-96. Lit sand is less
 # saturated than lit soil but brighter; shaded sand both less saturated and brighter than shaded soil.
-# Windows `(H lo, H hi, S lo, S hi, V min)`, either one counts. They hold until `DUSK_END_H` (no frames yet
-# between 17:10 and 21:00).
+# Windows `(H lo, H hi, S lo, S hi, V min)`, either one counts. They hold until `DUSK_END_H`.
 # Once the sun is gone the light goes flat and the sand turns back toward tan (17:18 H 12-14, S 106-114,
 # V 108-119, soil beside it V <= 94); where some player still has sun on it at 17:20 it reads the same tan, paler
 # (H 11-13, S 77-87, V 141-163). The yellow flower grass (H 15-25) and the ginkgo crowns (S >= 137) stay out.
@@ -179,9 +179,12 @@ SAND_DUSK_SOIL_BAND = (6, 40)  # Soil this far beside the line (px) is the road 
 SAND_DUSK_SOIL_ROWS = (-260, 220)  # ...over these rows around the feet...
 SAND_DUSK_SOIL_MIN_PX = 400  # ...enough of it to trust its median.
 # From the sun's setting the line in shade reads pale blue like at night, but the sand is the dusk pink, not
-# the night grey: tasks follow the clock (`lighting = "dusk"`), not the line's color.
+# the night grey: tasks follow the clock (`lighting = "dusk"`), not the line's color. At 18:25 (12-12) the line
+# read night blue (V 120-154) and the sand still dusk grey-pink (S 72-77, V 70-92 beside soil at V ~33). Where
+# dusk turns into night is not measured (no frames from 18:30 to 21:00): until `DUSK_END_H` the night's pale
+# grey sand counts too, so reading dusk a little too long misses nothing.
 DUSK_START_H = 16.95
-DUSK_END_H = 18.0
+DUSK_END_H = 19.0
 
 
 @dataclass(frozen=True)
@@ -215,16 +218,16 @@ def line_light(hour: float | None) -> LineLight:
     with no time) the defaults stand, and the line's own color picks the night rules."""
     if hour is None:
         return LineLight()
+    h = hour % 24.0
+    dusk = DUSK_START_H <= h < DUSK_END_H
     sun = sun_level(hour)
     if sun <= 0.0:
-        return LineLight(sun=0.0)
+        return LineLight(sun=0.0, dusk=dusk)
     soil_v = max(SOIL_BROWN_V_MAX, round(SUN_SOIL_V[0] + SUN_SOIL_V[1] * sun))
     dim = max(0.0, (SUN_FULL - sun) / SUN_FULL)
     task_v = round(TASK_DAY_V_MIN - (TASK_DAY_V_MIN - TASK_TWILIGHT_V_MIN) * dim)
     task_s = round(TASK_DAY_S[1] + TASK_LOW_SUN_S_RISE * dim)
     task_h = TASK_DAY_H
-    h = hour % 24.0
-    dusk = DUSK_START_H <= h < DUSK_END_H
     if SAND_AFTERNOON[0][0] <= h < DUSK_START_H:
         h_lo, h_hi, task_s, task_v = _sand_afternoon_at(h)
         task_h = (h_lo, h_hi)
@@ -429,6 +432,8 @@ def detect_task_tiles(
                 (sat <= soil_s) & (val >= SAND_DUSK_SOIL_V_RATIO * soil_v)
             )
             m |= reddish & paler & (val >= SAND_DUSK_GREY_V[0]) & (val <= SAND_DUSK_GREY_V[1])
+        if light.dusk:  # Where in the scene night has already fallen: its pale grey sand.
+            m |= (sat <= TASK_NIGHT_S_MAX) & (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
     mask = m.astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     mask[build_chop_hud_mask(h, w) > 0] = 0

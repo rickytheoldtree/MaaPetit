@@ -194,10 +194,11 @@ class LineRouteVisionTests(unittest.TestCase):
         self.assertAlmostEqual(game_hour_now(device), 11.0 + 32 / 60, places=3)
         self.assertEqual(sun_level(3.0), 0.0)
         self.assertEqual(sun_level(21.0), 0.0)
-        self.assertAlmostEqual(sun_level(12.0), 1.0)
+        self.assertEqual(sun_level(17.0), 0.0)  # The game's sun is down by 17:00...
+        self.assertAlmostEqual(sun_level(11.5), 1.0)  # ...so its arc peaks at 11:30.
         self.assertEqual(line_light(None), LineLight())
         self.assertEqual(line_light(23.0).soil_brown_v_max, SOIL_BROWN_V_MAX)
-        noon, morning, dusk = line_light(11.5), line_light(9.4), line_light(17.5)
+        noon, morning, dusk = line_light(11.5), line_light(9.4), line_light(16.0)
         # Fitted on the sunlit soil beside the line (98th pct V): 09:24 173 ... ~11:32 189, plus a 12 margin.
         self.assertGreaterEqual(noon.soil_brown_v_max, 189 + 12)
         self.assertGreaterEqual(morning.soil_brown_v_max, 173 + 10)
@@ -207,6 +208,7 @@ class LineRouteVisionTests(unittest.TestCase):
         self.assertGreaterEqual(line_light(16 + 7 / 60).task_day_s_max, 172)  # ...and deepens: 16:07 S <= 174.
         self.assertFalse(line_light(16.5).dusk)
         self.assertTrue(line_light(17.0).dusk)  # The game's sun is down by 17:00.
+        self.assertTrue(line_light(18 + 25 / 60).dusk)  # 18:25 sand still read dusk grey-pink.
         self.assertFalse(line_light(21.0).dusk)
         for hour in [h / 4 for h in range(96)]:
             light = line_light(hour)

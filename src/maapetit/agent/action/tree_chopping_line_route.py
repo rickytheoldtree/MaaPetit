@@ -337,10 +337,10 @@ def _light_zh(light: LineLight) -> str:
     """Start-log words for the light the route reads by."""
     total_mins = int(game_hour_now() * 60 + 1e-6) % (24 * 60)
     clock = f"服务器时间 {total_mins // 60:02d}:{total_mins % 60:02d}"
-    if not light.sun:
-        return f"{clock}，日照 0"
     if light.dusk:
         return f"{clock}，黄昏（沙土砖按夕阳下的橙红和树影里的粉色认，阴影里的淡蓝白线也算）"
+    if not light.sun:
+        return f"{clock}，日照 0"
     return (
         f"{clock}，日照 {light.sun:.2f}（土路亮度上限 {light.soil_brown_v_max}，"
         f"沙土砖亮度下限 {light.task_day_v_min}，饱和度上限 {light.task_day_s_max}）"
