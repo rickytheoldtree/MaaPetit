@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 
 import cv2
 import numpy as np
-from maapetit.agent.img_types import Frame
+from maapetit.agent.img_types import Frame, MaskBool
 
 from .tree_chopping_vision import (
     GRID_STEP_X,
@@ -42,7 +42,9 @@ LINE_WHITE_S_MAX = 70  # Daylight: white.
 LINE_BLUE_H = (96, 116)  # Night: pale blue.
 LINE_BLUE_S_MAX = 185
 # At dusk (`LineLight.dusk`) the line in shade is already that pale blue but dimmer (12-12 17:01: H 114-118,
-# S 68-75, V 120-157, on soil at V ~45): the whole leg was lost. The dim white lounger is a night thing.
+# S 68-75, V 120-157, on soil at V ~45): the whole leg was lost. So is it under crowns early in the night
+# (12-12 19:34: V 126-147), so the lower floor holds from sunset to sunrise. The striped beach lounger that once
+# passed for the line reads brighter than 160 anyway (80% of its blue): this floor never kept it out.
 LINE_DUSK_BLUE_V_MIN = 110
 # Thin: at least this much brighter than the darkest-bright surroundings (white top-hat) over a window wider
 # than the line (~20 px across in the top-down view) but narrower than a road tile.
@@ -105,6 +107,7 @@ END_CAP_SOIL_MIN_RATIO = 0.45
 # reads 0.0).
 END_BEYOND_SOIL_MAX = 0.15
 RESUME_MIN_ROWS = 8  # Rows of line seen again past a gap (a crown) for the leg to count as going on.
+RESUME_LOOSE_BELOW_PX = 150  # A leg stopping this close ahead is also looked for with soil on one side only.
 
 # --- Task tiles (原始沙土路) beside the road ----------------------------------------------------------------
 # Daylight: tan, brighter and less saturated than the brown soil. Night: pale grey, far brighter than the soil.
@@ -113,6 +116,19 @@ TASK_DAY_S = (70, 155)  # Sand S 113-149 (10th-90th); sunlit soil runs S 150-180
 TASK_DAY_V_MIN = 130  # Sand reads V ~150 in weaker sunlight, ~175 in full sun.
 TASK_NIGHT_S_MAX = 40
 TASK_NIGHT_V = (96, 175)
+# Night sand keeps some warmth early in the night or near a lamp (12-12 21:03: H 9-21, S 35-70, V 100-140)...
+TASK_NIGHT_WARM_H_MAX = 30
+TASK_NIGHT_WARM_S_MAX = 70
+# ...and under a crown it is a dim teal-grey (12-12 19:34: H 87-101, S 26-50, V 45-80) that night grass and
+# leaves never are (S 170 and more).
+TASK_NIGHT_SHADE_H = (75, 104)
+TASK_NIGHT_SHADE_S_MAX = 55
+TASK_NIGHT_SHADE_V = (42, 96)
+# A grey plaza or cobbles beside the road read as pale as night sand but cool (blue to lilac: median H 112-150
+# per patch); night sand stays at H 101 or under. Hue means little on a nearly grey pixel: only pixels this
+# saturated count, and only when they are most of the patch (a grey night tile reads S ~13, hue anywhere).
+TASK_NIGHT_COOL_H = (106, 170)
+TASK_NIGHT_HUE_S_MIN = 20
 TASK_MIN_AREA_PX = 1200
 # One tile shows at most ~90x70 px: a bigger blob is sunlit bare ground or sky the weaker-sun floor lets in.
 TASK_MAX_BOX_PX = (130, 100)
@@ -302,6 +318,9 @@ class LineRouteView:
     behind_capped: bool = True
     # The leg shows again further up past a gap (a crown over the road): distance to where it resumes.
     resume_ahead_px: float | None = None
+    # Open (not under the sprite) rows between the head and the first sight of the leg ahead. With a corner at the
+    # feet, a line that only starts past open ground is another stretch beyond the turn, not this leg going on.
+    ahead_gap_px: float = 0.0
 
     def side_tiles(self) -> list[ForwardChopTile]:
         return [t for t in self.tiles if t.side in ("west", "east")]
@@ -339,17 +358,46 @@ def detect_route_line(frame: Frame) -> Frame:
     return segment_line_route(frame)[0]
 
 
-def _segment_line_route_uncached(frame: Frame, light: LineLight) -> tuple[Frame, Frame, Frame]:
-    h, w = frame.shape[:2]
-    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+def _line_candidates(hsv: Frame, light: LineLight) -> MaskBool:
+    """Bool mask of thin white / pale-blue pixels: the line's colors, before any check of the road around them."""
     hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     whiteish = (sat <= LINE_WHITE_S_MAX) & ((val >= LINE_V_MIN) | ((val >= LINE_SHADE_V_MIN) & (hue < LINE_BLUE_H[0])))
-    blue_v_min = LINE_DUSK_BLUE_V_MIN if light.dusk else LINE_V_MIN
+    blue_v_min = LINE_DUSK_BLUE_V_MIN if light.dusk or light.sun == 0.0 else LINE_V_MIN
     blueish = (hue >= LINE_BLUE_H[0]) & (hue <= LINE_BLUE_H[1]) & (sat <= LINE_BLUE_S_MAX) & (val >= blue_v_min)
     tophat = cv2.morphologyEx(
         val, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (LINE_TOPHAT_KERNEL_PX,) * 2)
     )
-    cand = (whiteish | blueish) & (tophat >= LINE_TOPHAT_MIN)
+    return (whiteish | blueish) & (tophat >= LINE_TOPHAT_MIN)
+
+
+def _line_beside_soil(hsv: Frame, soil: Frame) -> Frame:
+    """`uint8` mask of line-colored stretches with soil on at least one side (left or right).
+
+    Between two crowns only a sliver of the road shows: the line in it has soil on one side and leaves on the
+    other (12-12 19:34, a ginkgo), so the main mask (soil on both sides) drops it. Only good for telling whether
+    a hidden leg goes on, along the leg's own column.
+    """
+    h, w = soil.shape[:2]
+    cand = _line_candidates(hsv, _light)
+    s8 = (soil > 0).astype(np.uint8)
+    k = LINE_FLANK_PX
+    left = cv2.dilate(s8, np.ones((1, k), np.uint8), anchor=(k - 1, 0))
+    right = cv2.dilate(s8, np.ones((1, k), np.uint8), anchor=(0, 0))
+    seed = (cand & (cv2.bitwise_or(left, right) > 0)).astype(np.uint8)
+    seed[build_chop_hud_mask(h, w) > 0] = 0
+    n, labels, stats, _ = cv2.connectedComponentsWithStats(seed, connectivity=8)
+    out = np.zeros((h, w), np.uint8)
+    for i in range(1, n):
+        if max(stats[i, 2], stats[i, 3]) >= LINE_MIN_EXTENT_PX and stats[i, 4] >= LINE_MIN_AREA_PX:
+            out[labels == i] = 255
+    return out
+
+
+def _segment_line_route_uncached(frame: Frame, light: LineLight) -> tuple[Frame, Frame, Frame]:
+    h, w = frame.shape[:2]
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    cand = _line_candidates(hsv, light)
 
     purple = (hue >= SOIL_PURPLE_H[0]) & (hue <= SOIL_PURPLE_H[1]) & (sat >= SOIL_PURPLE_S_MIN)
     sand = (hue >= SOIL_SAND_H[0]) & (hue <= SOIL_SAND_H[1]) & (sat >= SOIL_SAND_S_MIN)
@@ -416,7 +464,14 @@ def detect_task_tiles(
     h, w = hsv.shape[:2]
     hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     if lighting == "night":
-        m = (sat <= TASK_NIGHT_S_MAX) & (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
+        lit = (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
+        m = lit & (
+            (sat <= TASK_NIGHT_S_MAX) | ((sat <= TASK_NIGHT_WARM_S_MAX) & (hue <= TASK_NIGHT_WARM_H_MAX))
+        )
+        m |= (
+            (hue >= TASK_NIGHT_SHADE_H[0]) & (hue <= TASK_NIGHT_SHADE_H[1]) & (sat <= TASK_NIGHT_SHADE_S_MAX)
+            & (val >= TASK_NIGHT_SHADE_V[0]) & (val < TASK_NIGHT_SHADE_V[1])
+        )
     else:
         light = light or _light
         windows = SAND_DUSK if light.dusk else (
@@ -594,14 +649,16 @@ def observe_line_route(frame: Frame) -> LineRouteView:
                 return True
         return False
 
-    def extent(direction: int) -> float:
-        """Rows from the feet along the leg (`-1` = up/ahead, `+1` = down/behind) up to its last seen row.
+    def extent(direction: int) -> tuple[float, int]:
+        """Rows from the feet along the leg (`-1` = up/ahead, `+1` = down/behind) up to its last seen row, and the
+        open rows before its first sight.
 
         The leg may start a little away from the sprite (walked past the route's end, or a crown right above
         the head); once seen, a longer gap than `LEG_MAX_GAP_ROWS` ends it.
         """
         last = None
         gap = 0
+        start_gap = 0
         y = oy
         limit = 92 if direction < 0 else h - 1  # Top HUD strip.
         while (y > limit) if direction < 0 else (y < limit):
@@ -609,16 +666,18 @@ def observe_line_route(frame: Frame) -> LineRouteView:
             if hidden(y):
                 continue
             if seen(y):
+                if last is None:
+                    start_gap = gap
                 last = y
                 gap = 0
             else:
                 gap += 1
                 if gap > (LEG_MAX_GAP_ROWS if last is not None else LEG_MAX_START_GAP_ROWS):
                     break
-        return float(abs(last - oy)) if last is not None else 0.0
+        return (float(abs(last - oy)), start_gap) if last is not None else (0.0, 0)
 
-    ahead = extent(-1)
-    behind = extent(+1)
+    ahead, ahead_gap = extent(-1)
+    behind, _ = extent(+1)
     under_feet = any(seen(y) for y in range(sy1, min(h, sy1 + UNDER_FEET_ROWS)))
     first_below = next((y for y in range(sy1, min(h, sy1 + 4 * GRID_STEP_Y)) if seen(y)), None)
 
@@ -639,7 +698,13 @@ def observe_line_route(frame: Frame) -> LineRouteView:
         cap = soil_cap(int(first_below - 0.4 * GRID_STEP_Y), first_below - 4, leg_x(first_below))
         behind_capped = cap is None or cap >= END_CAP_SOIL_MIN_RATIO
 
-    resume_ahead = _resume_ahead(visible, leg_x, oy, int(oy - ahead) - 1 if ahead > 0.0 else sy0 - 1, ahead)
+    resume_from = int(oy - ahead) - 1 if ahead > 0.0 else sy0 - 1
+    resume_ahead = _resume_ahead(visible, leg_x, oy, resume_from, ahead)
+    if resume_ahead is None and ahead < RESUME_LOOSE_BELOW_PX:
+        # The leg stops close ahead: a sliver of it between crowns, soil on one side only, still says it goes on.
+        loose = _line_beside_soil(hsv, soil)
+        loose[sprite] = 0
+        resume_ahead = _resume_ahead(loose, leg_x, oy, resume_from, ahead)
     branches = _find_branches(visible, leg_x, oy, sx0, sx1, sy0, sy1)
 
     hidden_ahead = False
@@ -684,6 +749,7 @@ def observe_line_route(frame: Frame) -> LineRouteView:
         gap_behind_px=None if first_below is None else float(first_below - oy),
         behind_capped=behind_capped,
         resume_ahead_px=resume_ahead,
+        ahead_gap_px=float(ahead_gap),
     )
 
 
@@ -760,6 +826,12 @@ def _task_tiles(
         area = int(stats[i, 4])
         if area < TASK_MIN_AREA_PX or stats[i, 2] > TASK_MAX_BOX_PX[0] or stats[i, 3] > TASK_MAX_BOX_PX[1]:
             continue
+        if lighting == "night":
+            bx, by, bw, bh = (int(v) for v in stats[i, :4])
+            px = hsv[by : by + bh, bx : bx + bw][labels[by : by + bh, bx : bx + bw] == i]
+            tinted = px[px[:, 1] >= TASK_NIGHT_HUE_S_MIN, 0]
+            if 2 * tinted.size >= area and TASK_NIGHT_COOL_H[0] <= float(np.median(tinted)) <= TASK_NIGHT_COOL_H[1]:
+                continue  # Paving or cobbles, not sand.
         cx, cy = float(cents[i][0]), float(cents[i][1])
         x_line = leg_x(cy) if leg_x is not None else float(ox)
         off = cx - x_line

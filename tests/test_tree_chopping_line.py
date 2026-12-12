@@ -289,6 +289,52 @@ class LineRouteVisionTests(unittest.TestCase):
         finally:
             set_line_light(LineLight())
 
+    def test_night_sand_warm_or_in_crown_shade_counts_a_lamp_lit_plaza_does_not(self) -> None:
+        # Live 12-12 19:34 / 21:03: early in the night the sand kept some warmth (H ~10, S ~55) and under crowns
+        # it was a dim teal-grey (V ~60): neither was pale-grey enough, so most trees were skipped. A grey plaza
+        # beside the road read as pale as sand but cool, and was taken for task tiles. The line under the
+        # crowns read dimmer than the night floor (V ~135) and the leg was lost.
+        def hsv_bgr(h: int, s: int, v: int) -> tuple[int, int, int]:
+            return tuple(int(c) for c in cv2.cvtColor(np.uint8([[[h, s, v]]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+        frame = np.full((720, 1280, 3), hsv_bgr(87, 210, 45), np.uint8)  # Night grass.
+        cv2.rectangle(frame, (OX - 30, 60), (OX + 30, 700), hsv_bgr(100, 40, 35), -1)  # Night soil road.
+        cv2.rectangle(frame, (OX - 5, 60), (OX + 5, 700), hsv_bgr(106, 168, 135), -1)  # The line, in shade.
+        cv2.rectangle(frame, (OX - 138, OY - 120), (OX - 62, OY - 68), hsv_bgr(12, 55, 120), -1)  # Warm sand.
+        cv2.rectangle(frame, (OX + 62, OY + 40), (OX + 138, OY + 92), hsv_bgr(92, 35, 62), -1)  # Shaded sand.
+        cv2.rectangle(frame, (OX + 62, OY - 120), (OX + 138, OY - 68), hsv_bgr(135, 26, 150), -1)  # Plaza.
+        try:
+            set_line_light(line_light(21.0))
+            view = observe_line_route(frame)
+            self.assertEqual(view.lighting, "night")
+            self.assertAlmostEqual(view.rail_x, OX, delta=3.0)
+            self.assertGreater(view.ahead_px, 300.0)
+            found = sorted((t.side, t.dy < 0) for t in view.side_tiles())
+            self.assertEqual(found, [("east", False), ("west", True)])  # Not the plaza.
+        finally:
+            set_line_light(LineLight())
+
+    def test_line_in_a_sliver_between_crowns_with_soil_on_one_side_says_the_leg_goes_on(self) -> None:
+        # Live 12-12 19:34: crowns met right above the head; past them the line showed in a sliver of road with
+        # leaves on its left, too little soil around it to count as the line. Nothing ahead: the run ended there.
+        def hsv_bgr(h: int, s: int, v: int) -> tuple[int, int, int]:
+            return tuple(int(c) for c in cv2.cvtColor(np.uint8([[[h, s, v]]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+        leaves = hsv_bgr(72, 185, 60)
+        frame = np.full((720, 1280, 3), hsv_bgr(87, 210, 45), np.uint8)  # Night grass.
+        cv2.rectangle(frame, (OX - 30, 100), (OX + 30, 700), hsv_bgr(100, 40, 35), -1)  # Night soil road.
+        cv2.rectangle(frame, (OX - 5, 100), (OX + 5, 700), hsv_bgr(106, 168, 170), -1)  # The line.
+        cv2.rectangle(frame, (OX - 120, 190), (OX + 120, OY - 140), leaves, -1)  # A crown down to the head.
+        cv2.rectangle(frame, (OX - 120, 100), (OX - 6, 190), leaves, -1)  # Another, left of the line.
+        try:
+            set_line_light(line_light(21.0))
+            view = observe_line_route(frame)
+            self.assertEqual(view.ahead_px, 0.0)
+            self.assertTrue(view.hidden_ahead)
+            self.assertIsNotNone(view.resume_ahead_px)
+        finally:
+            set_line_light(LineLight())
+
     def test_any_angle_yaw_reads_the_grid_from_the_line_and_its_soil_squares(self) -> None:
         cells = {**_straight(6), **{(x, -5): "path" for x in range(-1, -4, -1)}}
         for yaw, want in ((5.0, -5.0), (-20.0, 20.0), (40.0, -40.0), (60.0, 30.0), (90.0, 0.0), (180.0, 0.0)):
@@ -469,6 +515,19 @@ class LineRouteLoopTests(unittest.TestCase):
         world = _line_world(_straight_route(), _SPURS, occluded_canopy_cells={(0, -6), (0, -7)})
         res = self._run(world)
         self._assert_done(res, world, 5, (0, -9))
+
+    def test_corner_turns_even_with_another_lanes_line_straight_ahead_past_a_gap(self) -> None:
+        # Live 12-12 21:03: the next lane's line started two tiles past a left corner, straight ahead. Seen past
+        # the sprite, it passed for this leg going on: the run walked off the corner onto it.
+        cells: dict[tuple[int, int], str] = {}
+        cells.update({(0, y): "path" for y in range(0, -5, -1)})
+        cells.update({(x, -4): "path" for x in range(-1, -5, -1)})
+        cells.update({(0, y): "path" for y in range(-7, -11, -1)})  # Another stretch, not joined to this one.
+        spurs = {(1, -2): (2, -2), (-2, -3): (-2, -2)}
+        cells.update({sp: "chop" for sp in spurs})
+        world = _line_world(cells, spurs)
+        res = self._run(world)
+        self._assert_done(res, world, 2, (-4, -4))
 
     def test_line_lost_every_other_step_stops_instead_of_rocking_on(self) -> None:
         # Live 12-12 17:24: a crown hid the line one step ahead; every step forward lost it, every step back

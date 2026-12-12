@@ -44,6 +44,7 @@ from maapetit.agent.network_recovery import (
     NetworkStopped,
 )
 from maapetit.agent.tree_chopping_line import (
+    LEG_MAX_GAP_ROWS,
     LineBranch,
     LineLight,
     LineRouteView,
@@ -629,7 +630,11 @@ def run_line_route(
             br_here = _branch_at_feet(view, came_from)
             if br_here is None and corner is not None and -CORNER_AT_FEET_DY_PX <= corner.dy <= CORNER_PASSED_DY_PX:
                 br_here = corner  # Seen on the way here; hidden now (hood, axe, crown).
-            corner_here = br_here is not None and view.ahead_px < LEG_GOES_ON_PX
+            # A line ahead that only starts past open ground (not under the sprite) is another stretch beyond the
+            # turn (a lane right next to this one, 12-12 21:03), not this leg going on.
+            corner_here = br_here is not None and (
+                view.ahead_px < LEG_GOES_ON_PX or view.ahead_gap_px > LEG_MAX_GAP_ROWS
+            )
 
             # 0. No leg through the feet.
             if (
