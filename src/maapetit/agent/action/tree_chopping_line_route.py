@@ -335,7 +335,7 @@ def _light_zh(light: LineLight) -> str:
         return f"{clock}，日照 0"
     return (
         f"{clock}，日照 {light.sun:.2f}（土路亮度上限 {light.soil_brown_v_max}，"
-        f"沙土砖亮度下限 {light.task_day_v_min}）"
+        f"沙土砖亮度下限 {light.task_day_v_min}，饱和度上限 {light.task_day_s_max}）"
     )
 
 

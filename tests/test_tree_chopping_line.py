@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 
 from maapetit.agent.tree_chopping_line import (
     SOIL_BROWN_V_MAX,
+    TASK_DAY_S,
     TASK_DAY_V_MIN,
     LineLight,
     detect_route_line,
@@ -202,10 +203,34 @@ class LineRouteVisionTests(unittest.TestCase):
         self.assertGreaterEqual(morning.soil_brown_v_max, 173 + 10)
         self.assertEqual(noon.task_day_v_min, TASK_DAY_V_MIN)
         self.assertLess(dusk.task_day_v_min, TASK_DAY_V_MIN)  # Sand dims toward sunset.
+        self.assertEqual(noon.task_day_s_max, TASK_DAY_S[1])
+        self.assertGreaterEqual(line_light(16 + 7 / 60).task_day_s_max, 172)  # ...and deepens: 16:07 S <= 174.
         for hour in [h / 4 for h in range(96)]:
             light = line_light(hour)
             self.assertGreaterEqual(light.soil_brown_v_max, SOIL_BROWN_V_MAX)
             self.assertLessEqual(light.task_day_v_min, TASK_DAY_V_MIN)
+            self.assertGreaterEqual(light.task_day_s_max, TASK_DAY_S[1])
+
+    def test_afternoon_sand_deepens_and_is_still_a_task_tile(self) -> None:
+        # Live 12-12 16:07 (sun 0.47): the sand beside the road read S ~160 (noon: <= 149), over the noon cap of
+        # 155, so not one tile was seen along the whole route. The soil beside it read S 176-197.
+        def hsv_bgr(h: int, s: int, v: int) -> tuple[int, int, int]:
+            return tuple(int(c) for c in cv2.cvtColor(np.uint8([[[h, s, v]]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+        frame = np.full((720, 1280, 3), hsv_bgr(56, 190, 90), np.uint8)  # Grass in the long shadows.
+        cv2.rectangle(frame, (OX - 30, 60), (OX + 30, 700), hsv_bgr(13, 178, 104), -1)  # Shaded soil road.
+        cv2.rectangle(frame, (OX - 5, 60), (OX + 5, 700), hsv_bgr(20, 20, 235), -1)  # The line.
+        cv2.rectangle(frame, (OX + 70, OY - 120), (OX + 160, OY - 68), hsv_bgr(15, 190, 165), -1)  # Sunlit soil.
+        cv2.rectangle(frame, (OX - 138, OY - 120), (OX - 62, OY - 68), hsv_bgr(17, 162, 150), -1)  # Sand.
+        try:
+            set_line_light(line_light(16 + 7 / 60))
+            view = observe_line_route(frame)
+            self.assertAlmostEqual(view.rail_x, OX, delta=3.0)
+            self.assertEqual([t.side for t in view.side_tiles()], ["west"])
+            set_line_light(line_light(12.0))  # At noon that deep orange is no sand.
+            self.assertEqual(observe_line_route(frame).side_tiles(), [])
+        finally:
+            set_line_light(LineLight())
 
     def test_line_between_sunlit_soil_counts_at_noon_but_ginkgo_leaves_are_not_soil(self) -> None:
         # Live 12-12 11:14 / ~11:32: the soil beside the line read V 180-189 in the noon sun (over the old

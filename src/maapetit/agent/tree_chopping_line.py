@@ -134,14 +134,20 @@ SOIL_SUNLIT_S_MIN = 150
 # slides from `TASK_DAY_V_MIN` down to `TASK_TWILIGHT_V_MIN` at the horizon.
 SUN_FULL = 0.75
 TASK_TWILIGHT_V_MIN = 100
+# ...and turns a deeper orange: 12-12 16:07 (sun 0.47) the sand read S 143-174 (10th-90th, H 16-19), up from
+# 113-149 at noon, so every tile fell over the noon cap and none was chopped. The soil beside it rose as well
+# (S 176-197 in the sun, H 13-15). Below `SUN_FULL` the cap climbs with the same dimming: +18 at 16:07, the
+# hour this was measured at; toward the horizon it is that line extended.
+TASK_LOW_SUN_S_RISE = 50
 
 
 @dataclass(frozen=True)
 class LineLight:
-    """Brightness limits for one moment of the game's day (`sun` = `sun_level`, `None` = time unknown)."""
+    """Color limits for one moment of the game's day (`sun` = `sun_level`, `None` = time unknown)."""
 
     soil_brown_v_max: int = SOIL_BROWN_V_MAX
     task_day_v_min: int = TASK_DAY_V_MIN
+    task_day_s_max: int = TASK_DAY_S[1]
     sun: float | None = None
 
 
@@ -170,7 +176,13 @@ def line_light(hour: float | None) -> LineLight:
     soil_v = max(SOIL_BROWN_V_MAX, round(SUN_SOIL_V[0] + SUN_SOIL_V[1] * sun))
     dim = max(0.0, (SUN_FULL - sun) / SUN_FULL)
     task_v = round(TASK_DAY_V_MIN - (TASK_DAY_V_MIN - TASK_TWILIGHT_V_MIN) * dim)
-    return LineLight(soil_brown_v_max=int(min(255, soil_v)), task_day_v_min=int(task_v), sun=sun)
+    task_s = round(TASK_DAY_S[1] + TASK_LOW_SUN_S_RISE * dim)
+    return LineLight(
+        soil_brown_v_max=int(min(255, soil_v)),
+        task_day_v_min=int(task_v),
+        task_day_s_max=int(min(255, task_s)),
+        sun=sun,
+    )
 
 
 _light = LineLight()
@@ -331,10 +343,11 @@ def detect_task_tiles(hsv: Frame, lighting: str, light: LineLight | None = None)
     if lighting == "night":
         m = (sat <= TASK_NIGHT_S_MAX) & (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
     else:
+        light = light or _light
         m = (
             (hue >= TASK_DAY_H[0]) & (hue <= TASK_DAY_H[1])
-            & (sat >= TASK_DAY_S[0]) & (sat <= TASK_DAY_S[1])
-            & (val >= (light or _light).task_day_v_min)
+            & (sat >= TASK_DAY_S[0]) & (sat <= light.task_day_s_max)
+            & (val >= light.task_day_v_min)
         )
     mask = m.astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
