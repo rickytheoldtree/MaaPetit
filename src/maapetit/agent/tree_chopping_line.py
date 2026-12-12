@@ -125,9 +125,9 @@ TASK_NIGHT_SHADE_H = (75, 104)
 TASK_NIGHT_SHADE_S_MAX = 55
 TASK_NIGHT_SHADE_V = (42, 96)
 # A grey plaza or cobbles beside the road read as pale as night sand but cool (blue to lilac: median H 112-150
-# per patch); night sand stays at H 101 or under. Hue means little on a nearly grey pixel: only pixels this
+# per patch); night sand stays at H 101 or under, dusk sand red to pink (H 165 and over, or under 15). Hue means little on a nearly grey pixel: only pixels this
 # saturated count, and only when they are most of the patch (a grey night tile reads S ~13, hue anywhere).
-TASK_NIGHT_COOL_H = (106, 170)
+TASK_NIGHT_COOL_H = (106, 160)
 TASK_NIGHT_HUE_S_MIN = 20
 TASK_MIN_AREA_PX = 1200
 # One tile shows at most ~90x70 px: a bigger blob is sunlit bare ground or sky the weaker-sun floor lets in.
@@ -136,9 +136,20 @@ TASK_SIDE_DX = (45.0, 170.0)  # A spur's center sits about one tile (100 px) bes
 TASK_INLINE_DX = 40.0
 
 # --- Light through the game's day (server time, UTC+8) ------------------------------------------------
-# The sun follows the server clock: `sun_level` is the height of its arc, 0 from sunset to sunrise, 1 at noon.
-# The game's sun is down by about 17:00 (12-12 frames, 16:57-17:06); sunrise is not measured yet (no frames
-# between 01:00 and 09:00): 06:00.
+# Sunrise and sunset are each player's own setting (气象钟 → 日照; a change takes effect the next
+# day at 06:00), 07:00 and 16:00 unless changed. Every hour in this section is on that default clock: the
+# frames they were measured on (12-11, 12-12) came from players on the default. `model_hour` moves another
+# setting onto it: the day between sunrise and sunset stretched onto 07:00-16:00, the evening shifted with the
+# sunset (a player on 06:00-18:00 at 18:38 saw the dusk a default player sees at 16:38), the hours before
+# sunrise with the sunrise.
+GAME_DEFAULT_SUNRISE_H = 7.0
+GAME_DEFAULT_SUNSET_H = 16.0
+# Hours after sunset that follow the sunset: dusk and the early night. Past them the hours count back from the
+# sunrise, so a setting other than the default jumps at that hour, from one dark hour to another.
+EVENING_SPAN_H = 6.0
+# The sun follows the clock: `sun_level` is the height of its arc, 0 from SUNSET_H to SUNRISE_H, 1 midway.
+# On the default clock it is down by about 17:00 (12-12 frames, 16:57-17:06), an hour after the set sunset;
+# sunrise is not measured (no frames between 01:00 and 09:00): taken as an hour before the set sunrise.
 GAME_UTC_OFFSET_H = 8
 SUNRISE_H = 6.0
 SUNSET_H = 17.0
@@ -197,9 +208,13 @@ SAND_DUSK_SOIL_MIN_PX = 400  # ...enough of it to trust its median.
 # From the sun's setting the line in shade reads pale blue like at night, but the sand is the dusk pink, not
 # the night grey: tasks follow the clock (`lighting = "dusk"`), not the line's color. At 18:25 (12-12) the line
 # read night blue (V 120-154) and the sand still dusk grey-pink (S 72-77, V 70-92 beside soil at V ~33). Where
-# dusk turns into night is not measured (no frames from 18:30 to 21:00): until `DUSK_END_H` the night's pale
-# grey sand counts too, so reading dusk a little too long misses nothing.
-DUSK_START_H = 16.95
+# dusk turns into night is not measured on the default clock: until `DUSK_END_H` the night's sand (every night
+# window) counts too, so reading dusk a little too long misses nothing. A 06:00-18:00 player at 19:34 (17:34 on
+# the default clock) already had night sand.
+# Dusk starts half an hour after the set sunset: the 06:00-18:00 player had dusk-pink sand at 18:38 (16:38 on
+# the default clock, where no frames between 16:10 and 16:55 say otherwise). While the sun is still up the
+# afternoon window counts as well.
+DUSK_START_H = 16.5
 DUSK_END_H = 19.0
 
 
@@ -213,6 +228,50 @@ class LineLight:
     task_day_h: tuple[int, int] = TASK_DAY_H
     sun: float | None = None
     dusk: bool = False  # Between the sun's setting and night: sand by the dusk window whatever the line's color.
+
+
+def parse_clock_hour(value: object, default: float) -> float:
+    """Hour of day from an option value: `"07:00"`, `"7"`, `7` or `7.5`; `default` when unreadable."""
+    try:
+        if isinstance(value, str) and ":" in value:
+            hh, mm = value.strip().split(":", 1)
+            hour = int(hh) + int(mm) / 60.0
+        elif isinstance(value, (str, int, float)) and not isinstance(value, bool):
+            hour = float(value)
+        else:
+            return default
+    except ValueError:
+        return default
+    return hour if 0.0 <= hour < 24.0 else default
+
+
+def parse_sun_hours(sunrise: object, sunset: object) -> tuple[float, float, bool]:
+    """`(sunrise, sunset, ok)` from the task option; the game default (and `ok = False`) when unreadable or
+    when the sun would not rise before it sets. Missing values (an old config) are the default, not an error."""
+    default = (GAME_DEFAULT_SUNRISE_H, GAME_DEFAULT_SUNSET_H, True)
+    if sunrise in (None, "") and sunset in (None, ""):
+        return default
+    rise = parse_clock_hour(sunrise, -1.0)
+    set_ = parse_clock_hour(sunset, -1.0)
+    if rise < 0.0 or set_ < 0.0 or not rise < set_:
+        return GAME_DEFAULT_SUNRISE_H, GAME_DEFAULT_SUNSET_H, False
+    return rise, set_, True
+
+
+def model_hour(
+    hour: float, sunrise: float = GAME_DEFAULT_SUNRISE_H, sunset: float = GAME_DEFAULT_SUNSET_H
+) -> float:
+    """`hour` (server time) moved onto the default 07:00-16:00 clock the light model is measured on."""
+    h = hour % 24.0
+    if not 0.0 <= sunrise < sunset < 24.0:
+        return h
+    if sunrise <= h <= sunset:
+        span = (GAME_DEFAULT_SUNSET_H - GAME_DEFAULT_SUNRISE_H) / (sunset - sunrise)
+        return GAME_DEFAULT_SUNRISE_H + (h - sunrise) * span
+    since_set = (h - sunset) % 24.0
+    if since_set <= EVENING_SPAN_H:
+        return (GAME_DEFAULT_SUNSET_H + since_set) % 24.0
+    return (GAME_DEFAULT_SUNRISE_H - (sunrise - h) % 24.0) % 24.0
 
 
 def game_hour_now(now: datetime | None = None) -> float:
@@ -229,14 +288,17 @@ def sun_level(hour: float) -> float:
     return math.sin(math.pi * (h - SUNRISE_H) / (SUNSET_H - SUNRISE_H))
 
 
-def line_light(hour: float | None) -> LineLight:
-    """Brightness limits at `hour` (server time). They only ever widen the time-free defaults; at night (and
-    with no time) the defaults stand, and the line's own color picks the night rules."""
+def line_light(
+    hour: float | None, sunrise: float = GAME_DEFAULT_SUNRISE_H, sunset: float = GAME_DEFAULT_SUNSET_H
+) -> LineLight:
+    """Brightness limits at `hour` (server time) for a player whose game sets the sun to rise and set at
+    `sunrise` / `sunset`. They only ever widen the time-free defaults; at night (and with no time) the defaults
+    stand, and the line's own color picks the night rules."""
     if hour is None:
         return LineLight()
-    h = hour % 24.0
+    h = model_hour(hour, sunrise, sunset)
     dusk = DUSK_START_H <= h < DUSK_END_H
-    sun = sun_level(hour)
+    sun = sun_level(h)
     if sun <= 0.0:
         return LineLight(sun=0.0, dusk=dusk)
     soil_v = max(SOIL_BROWN_V_MAX, round(SUN_SOIL_V[0] + SUN_SOIL_V[1] * sun))
@@ -244,7 +306,7 @@ def line_light(hour: float | None) -> LineLight:
     task_v = round(TASK_DAY_V_MIN - (TASK_DAY_V_MIN - TASK_TWILIGHT_V_MIN) * dim)
     task_s = round(TASK_DAY_S[1] + TASK_LOW_SUN_S_RISE * dim)
     task_h = TASK_DAY_H
-    if SAND_AFTERNOON[0][0] <= h < DUSK_START_H:
+    if SAND_AFTERNOON[0][0] <= h:
         h_lo, h_hi, task_s, task_v = _sand_afternoon_at(h)
         task_h = (h_lo, h_hi)
     return LineLight(
@@ -453,6 +515,23 @@ def line_lighting(hsv: Frame, line: Frame) -> str:
     return "night" if sat > LINE_WHITE_S_MAX and LINE_BLUE_H[0] <= hue <= LINE_BLUE_H[1] else "day"
 
 
+def _night_sand(hue: Frame, sat: Frame, val: Frame, *, warm: bool = True) -> MaskBool:
+    """Night sand: pale grey, warm early in the night or by a lamp (`warm`), dim teal-grey under a crown.
+
+    At dusk the warm window would take the shaded edge of a ginkgo crown (12-12 17:22: H ~14, S ~65, V ~100).
+    """
+    lit = (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
+    pale = sat <= TASK_NIGHT_S_MAX
+    if warm:
+        pale |= (sat <= TASK_NIGHT_WARM_S_MAX) & (hue <= TASK_NIGHT_WARM_H_MAX)
+    m = lit & pale
+    m |= (
+        (hue >= TASK_NIGHT_SHADE_H[0]) & (hue <= TASK_NIGHT_SHADE_H[1]) & (sat <= TASK_NIGHT_SHADE_S_MAX)
+        & (val >= TASK_NIGHT_SHADE_V[0]) & (val < TASK_NIGHT_SHADE_V[1])
+    )
+    return m
+
+
 def detect_task_tiles(
     hsv: Frame, lighting: str, light: LineLight | None = None, *, soil_sv: tuple[float, float] | None = None
 ) -> Frame:
@@ -464,19 +543,12 @@ def detect_task_tiles(
     h, w = hsv.shape[:2]
     hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     if lighting == "night":
-        lit = (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
-        m = lit & (
-            (sat <= TASK_NIGHT_S_MAX) | ((sat <= TASK_NIGHT_WARM_S_MAX) & (hue <= TASK_NIGHT_WARM_H_MAX))
-        )
-        m |= (
-            (hue >= TASK_NIGHT_SHADE_H[0]) & (hue <= TASK_NIGHT_SHADE_H[1]) & (sat <= TASK_NIGHT_SHADE_S_MAX)
-            & (val >= TASK_NIGHT_SHADE_V[0]) & (val < TASK_NIGHT_SHADE_V[1])
-        )
+        m = _night_sand(hue, sat, val)
     else:
         light = light or _light
-        windows = SAND_DUSK if light.dusk else (
-            (light.task_day_h[0], light.task_day_h[1], TASK_DAY_S[0], light.task_day_s_max, light.task_day_v_min),
-        )
+        day = (light.task_day_h[0], light.task_day_h[1], TASK_DAY_S[0], light.task_day_s_max, light.task_day_v_min)
+        # At dusk while the sun is still up (`DUSK_START_H` to sunset) the afternoon window counts as well.
+        windows = ((*SAND_DUSK, day) if light.sun else SAND_DUSK) if light.dusk else (day,)
         m = np.zeros(hue.shape, bool)
         for h_lo, h_hi, s_lo, s_hi, v_min in windows:
             m |= (hue >= h_lo) & (hue <= h_hi) & (sat >= s_lo) & (sat <= s_hi) & (val >= v_min)
@@ -487,8 +559,8 @@ def detect_task_tiles(
                 (sat <= soil_s) & (val >= SAND_DUSK_SOIL_V_RATIO * soil_v)
             )
             m |= reddish & paler & (val >= SAND_DUSK_GREY_V[0]) & (val <= SAND_DUSK_GREY_V[1])
-        if light.dusk:  # Where in the scene night has already fallen: its pale grey sand.
-            m |= (sat <= TASK_NIGHT_S_MAX) & (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
+        if light.dusk:  # Where in the scene night has already fallen: its sand.
+            m |= _night_sand(hue, sat, val, warm=False)
     mask = m.astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     mask[build_chop_hud_mask(h, w) > 0] = 0
@@ -826,7 +898,7 @@ def _task_tiles(
         area = int(stats[i, 4])
         if area < TASK_MIN_AREA_PX or stats[i, 2] > TASK_MAX_BOX_PX[0] or stats[i, 3] > TASK_MAX_BOX_PX[1]:
             continue
-        if lighting == "night":
+        if lighting in ("night", "dusk"):
             bx, by, bw, bh = (int(v) for v in stats[i, :4])
             px = hsv[by : by + bh, bx : bx + bw][labels[by : by + bh, bx : bx + bw] == i]
             tinted = px[px[:, 1] >= TASK_NIGHT_HUE_S_MIN, 0]

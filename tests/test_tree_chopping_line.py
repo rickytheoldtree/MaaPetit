@@ -17,10 +17,13 @@ from maapetit.agent.tree_chopping_line import (
     TASK_DAY_V_MIN,
     LineLight,
     detect_route_line,
+    detect_task_tiles,
     estimate_route_yaw_deg,
     game_hour_now,
     line_light,
+    model_hour,
     observe_line_route,
+    parse_sun_hours,
     set_line_light,
     sun_level,
 )
@@ -206,7 +209,8 @@ class LineRouteVisionTests(unittest.TestCase):
         self.assertLess(dusk.task_day_v_min, TASK_DAY_V_MIN)  # Sand dims toward sunset.
         self.assertEqual(noon.task_day_s_max, TASK_DAY_S[1])
         self.assertGreaterEqual(line_light(16 + 7 / 60).task_day_s_max, 172)  # ...and deepens: 16:07 S <= 174.
-        self.assertFalse(line_light(16.5).dusk)
+        self.assertFalse(line_light(16.4).dusk)
+        self.assertTrue(line_light(16.5).dusk)  # A 06:00-18:00 player had dusk sand at 18:38 (16:38 here).
         self.assertTrue(line_light(17.0).dusk)  # The game's sun is down by 17:00.
         self.assertTrue(line_light(18 + 25 / 60).dusk)  # 18:25 sand still read dusk grey-pink.
         self.assertFalse(line_light(21.0).dusk)
@@ -215,6 +219,49 @@ class LineRouteVisionTests(unittest.TestCase):
             self.assertGreaterEqual(light.soil_brown_v_max, SOIL_BROWN_V_MAX)
             self.assertLessEqual(light.task_day_v_min, TASK_DAY_V_MIN)
             self.assertGreaterEqual(light.task_day_s_max, TASK_DAY_S[1])
+
+    def test_another_daylight_setting_moves_the_light_onto_the_default_clock(self) -> None:
+        # The light model is measured on the game's default 气象钟 setting, sunrise 07:00 and sunset 16:00.
+        for hour in (0.0, 5.5, 7.0, 11.5, 16.0, 18.25, 23.75):
+            self.assertAlmostEqual(model_hour(hour), hour)
+        # A player on 06:00-18:00: the day stretched onto 07:00-16:00, the evening shifted with the sunset.
+        self.assertAlmostEqual(model_hour(6.0, 6.0, 18.0), 7.0)
+        self.assertAlmostEqual(model_hour(12.0, 6.0, 18.0), 11.5)
+        self.assertAlmostEqual(model_hour(18.0, 6.0, 18.0), 16.0)
+        self.assertAlmostEqual(model_hour(18 + 38 / 60, 6.0, 18.0), 16 + 38 / 60)
+        self.assertAlmostEqual(model_hour(19 + 34 / 60, 6.0, 18.0), 17 + 34 / 60)
+        self.assertAlmostEqual(model_hour(5.5, 6.0, 18.0), 6.5)  # Before sunrise: counted back from it.
+        self.assertEqual(line_light(18 + 38 / 60, 6.0, 18.0), line_light(16 + 38 / 60))
+        self.assertTrue(line_light(18 + 38 / 60, 6.0, 18.0).dusk)
+        self.assertGreater(line_light(17.0, 6.0, 18.0).sun or 0.0, 0.0)  # Still day for that player at 17:00.
+        self.assertEqual(line_light(17.0, 6.0, 18.0), line_light(15.25))  # 11 of its 12 hours of day.
+        self.assertEqual(line_light(21.0, 6.0, 18.0).sun, 0.0)
+
+    def test_daylight_option_reads_the_game_setting_or_falls_back_to_the_default(self) -> None:
+        self.assertEqual(parse_sun_hours("07:00", "16:00"), (7.0, 16.0, True))
+        self.assertEqual(parse_sun_hours("6", "18"), (6.0, 18.0, True))
+        self.assertEqual(parse_sun_hours(" 05:30 ", "19:00"), (5.5, 19.0, True))
+        self.assertEqual(parse_sun_hours(None, None), (7.0, 16.0, True))  # An old config: the default.
+        self.assertEqual(parse_sun_hours("18:00", "06:00"), (7.0, 16.0, False))
+        self.assertEqual(parse_sun_hours("abc", "16:00"), (7.0, 16.0, False))
+        self.assertEqual(parse_sun_hours("07:00", "24:00"), (7.0, 16.0, False))
+
+    def test_dusk_counts_night_sand_but_not_a_crown_edge_in_the_warm_night_window(self) -> None:
+        def patch_hsv(h: int, s: int, v: int) -> np.ndarray:
+            hsv = np.zeros((720, 1280, 3), np.uint8)
+            hsv[...] = (60, 200, 60)  # Dark grass.
+            hsv[300:360, 300:400] = (h, s, v)
+            return hsv
+
+        dusk = line_light(17.5)
+        grey = patch_hsv(20, 30, 120)  # Night's pale grey sand.
+        shade = patch_hsv(90, 40, 70)  # Teal-grey sand under a crown.
+        crown_edge = patch_hsv(14, 65, 100)  # The shaded edge of a ginkgo crown (12-12 17:22).
+        for hsv in (grey, shade):
+            self.assertGreater(int(np.count_nonzero(detect_task_tiles(hsv, "day", dusk)[300:360, 300:400])), 5000)
+        self.assertEqual(int(np.count_nonzero(detect_task_tiles(crown_edge, "day", dusk)[300:360, 300:400])), 0)
+        # At night the warm window stands (lamp-lit sand reads like that edge).
+        self.assertGreater(int(np.count_nonzero(detect_task_tiles(crown_edge, "night")[300:360, 300:400])), 5000)
 
     def test_afternoon_sand_deepens_and_is_still_a_task_tile(self) -> None:
         # Live 12-12 16:07 (sun 0.47): the sand beside the road read S ~160 (noon: <= 149), over the noon cap of
@@ -767,6 +814,29 @@ class ChopHoldOptionTests(unittest.TestCase):
         self.assertEqual(_parse_chop_hold_s("abc"), DEFAULT_CHOP_HOLD_S)
         self.assertEqual(_parse_chop_hold_s(None), 0.0)  # No option: the old tap mode.
         self.assertEqual(_parse_chop_hold_s(""), 0.0)
+
+
+class SunHoursOptionTests(unittest.TestCase):
+    def test_line_route_option_carries_the_game_daylight_setting(self) -> None:
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        task_cfg = json.loads((root / "tasks" / "TreeChopping.json").read_text(encoding="utf-8"))
+        cases = {c["name"]: c for c in task_cfg["option"]["TreeChopping_Route"]["cases"]}
+        self.assertEqual(cases["line"]["option"], ["TreeChopping_SunHours"])
+        opt = task_cfg["option"]["TreeChopping_SunHours"]
+        defaults = [(i["name"], i["default"]) for i in opt["inputs"]]
+        self.assertEqual(defaults, [("sunrise", "07:00"), ("sunset", "16:00")])
+        override = opt["pipeline_override"]["MaaPetit_TreeChopping"]["custom_action_param"]
+        self.assertEqual(override, {"sunrise": "{sunrise}", "sunset": "{sunset}"})
+        common = json.loads((root / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8-sig"))
+        param = common["MaaPetit_TreeChopping"]["custom_action_param"]
+        self.assertEqual((param["sunrise"], param["sunset"]), ("07:00", "16:00"))
+        for lang in ("zh_cn", "en_us"):
+            i18n = json.loads((root / "resource" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
+            for key in ("label", "description", "input.sunrise.label", "input.sunset.label", "pattern_msg"):
+                self.assertIn(f"option.TreeChopping_SunHours.{key}", i18n)
 
 
 if __name__ == "__main__":

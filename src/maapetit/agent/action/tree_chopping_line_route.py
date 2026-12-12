@@ -44,6 +44,8 @@ from maapetit.agent.network_recovery import (
     NetworkStopped,
 )
 from maapetit.agent.tree_chopping_line import (
+    GAME_DEFAULT_SUNRISE_H,
+    GAME_DEFAULT_SUNSET_H,
     LEG_MAX_GAP_ROWS,
     LineBranch,
     LineLight,
@@ -334,10 +336,19 @@ def _landmark_progress(prev: LineRouteView, view: LineRouteView, expect_px: floa
     return float(np.median(samples)) if samples else None
 
 
-def _light_zh(light: LineLight) -> str:
+def _clock_zh(hour: float) -> str:
+    total_mins = int(hour * 60 + 1e-6) % (24 * 60)
+    return f"{total_mins // 60:02d}:{total_mins % 60:02d}"
+
+
+def _light_zh(
+    light: LineLight, sunrise_h: float = GAME_DEFAULT_SUNRISE_H, sunset_h: float = GAME_DEFAULT_SUNSET_H
+) -> str:
     """Start-log words for the light the route reads by."""
-    total_mins = int(game_hour_now() * 60 + 1e-6) % (24 * 60)
-    clock = f"服务器时间 {total_mins // 60:02d}:{total_mins % 60:02d}"
+    clock = (
+        f"服务器时间 {_clock_zh(game_hour_now())}（游戏日照设置 日出 {_clock_zh(sunrise_h)}、"
+        f"日落 {_clock_zh(sunset_h)}）"
+    )
     if light.dusk:
         return f"{clock}，黄昏（沙土砖按夕阳下的橙红和树影里的粉色认，阴影里的淡蓝白线也算）"
     if not light.sun:
@@ -385,15 +396,19 @@ def run_line_route(
     pickup_detector: PickupDetector | None = None,
     dialogue_detector: DialogueDetector | None = None,
     reconnect_guard: NetworkReconnectGuard | None = None,
+    sunrise_h: float = GAME_DEFAULT_SUNRISE_H,
+    sunset_h: float = GAME_DEFAULT_SUNSET_H,
 ) -> TreeChoppingResult:
-    """Follow the white line from the start tile to the road's end, chopping beside every task tile once."""
+    """Follow the white line from the start tile to the road's end, chopping beside every task tile once.
+
+    `sunrise_h` / `sunset_h`: the player's in-game daylight setting (气象钟 → 日照, server time)."""
     f_vision = FoodVision() if food_vision is None else food_vision
     p_detector = PickupDetector() if pickup_detector is None else pickup_detector
     d_detector = DialogueDetector() if dialogue_detector is None else dialogue_detector
     net_guard = NetworkReconnectGuard() if reconnect_guard is None else reconnect_guard
     observe = observe_line_route
     ox, _ = PLAYER_TILE_CENTER_XY
-    light = line_light(game_hour_now())
+    light = line_light(game_hour_now(), sunrise_h, sunset_h)
     set_line_light(light)  # Brightness limits follow the server clock (refreshed every step).
 
     trees_chopped = 0
@@ -436,7 +451,7 @@ def run_line_route(
         tc._save_trace_snapshot("01_aligned", frame)
         lighting_zh = {"night": "夜间", "dusk": "黄昏"}.get(view.lighting, "白天")
         runtime.log(
-            f"自动砍树已启动（白线路线：耕种土路 + 绿茵场白线，{lighting_zh}，{_light_zh(light)}；"
+            f"自动砍树已启动（白线路线：耕种土路 + 绿茵场白线，{lighting_zh}，{_light_zh(light, sunrise_h, sunset_h)}；"
             f"{tc.chop_plan_zh(chop_hits, chop_interval_s, chop_hold_s)}，长按拾取 {float(pickup_hold_s):.1f}s）。"
         )
 
@@ -513,7 +528,7 @@ def run_line_route(
 
         while grid_steps < step_cap and not runtime.stopped:
             t_loop = time.perf_counter()
-            light = line_light(game_hour_now())
+            light = line_light(game_hour_now(), sunrise_h, sunset_h)
             set_line_light(light)
             probe, speed_probe = speed_probe, None
             chain_before, walk_chain = walk_chain, 0
