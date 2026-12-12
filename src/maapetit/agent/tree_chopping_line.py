@@ -41,6 +41,9 @@ LINE_SHADE_V_MIN = 125
 LINE_WHITE_S_MAX = 70  # Daylight: white.
 LINE_BLUE_H = (96, 116)  # Night: pale blue.
 LINE_BLUE_S_MAX = 185
+# At dusk (`LineLight.dusk`) the line in shade is already that pale blue but dimmer (12-12 17:01: H 114-118,
+# S 68-75, V 120-157, on soil at V ~45): the whole leg was lost. The dim white lounger is a night thing.
+LINE_DUSK_BLUE_V_MIN = 110
 # Thin: at least this much brighter than the darkest-bright surroundings (white top-hat) over a window wider
 # than the line (~20 px across in the top-down view) but narrower than a road tile.
 LINE_TOPHAT_KERNEL_PX = 41
@@ -137,8 +140,48 @@ TASK_TWILIGHT_V_MIN = 100
 # ...and turns a deeper orange: 12-12 16:07 (sun 0.47) the sand read S 143-174 (10th-90th, H 16-19), up from
 # 113-149 at noon, so every tile fell over the noon cap and none was chopped. The soil beside it rose as well
 # (S 176-197 in the sun, H 13-15). Below `SUN_FULL` the cap climbs with the same dimming: +18 at 16:07, the
-# hour this was measured at; toward the horizon it is that line extended.
+# hour this was measured at (in the afternoon `SAND_AFTERNOON` takes over from there).
 TASK_LOW_SUN_S_RISE = 50
+# Toward the evening the sand's hue drops as well (16:07 H 16-19, 16:57 H 8-11): between the rows of
+# `SAND_AFTERNOON` (`hour, H lo, H hi, S max, V min`) each limit runs on a straight line.
+SAND_AFTERNOON: tuple[tuple[float, int, int, int, int], ...] = (
+    (16.12, 7, 25, 173, 119),
+    (16.95, 6, 13, 160, 122),
+)
+# Dusk (the game's sun is down by about 17:00, an hour before `SUNSET_H`): the yellow flower grass (H 15-24,
+# S 128-172) is what the day window then catches, while the sand turns red-pink, two ways (12-12, server time):
+#   still lit    16:57 H 8-11 S 147-157 V 133-172;  17:04 H 7-10 S 130-146 V 113-178
+#   in shade     17:01 H 4-6  S 102-110 V 112-126;  17:06 H 4-7  S 89-101  V 82-122
+# The road beside it: lit H 3-8 S 124-169 V 85-136, in shade H 1-4 S 114-180 V 55-96. Lit sand is less
+# saturated than lit soil but brighter; shaded sand both less saturated and brighter than shaded soil.
+# Windows `(H lo, H hi, S lo, S hi, V min)`, either one counts. They hold until `DUSK_END_H` (no frames yet
+# between 17:10 and 21:00).
+# Once the sun is gone the light goes flat and the sand turns back toward tan (17:18 H 12-14, S 106-114,
+# V 108-119, soil beside it V <= 94); where some player still has sun on it at 17:20 it reads the same tan, paler
+# (H 11-13, S 77-87, V 141-163). The yellow flower grass (H 15-25) and the ginkgo crowns (S >= 137) stay out.
+SAND_DUSK: tuple[tuple[int, int, int, int, int], ...] = (
+    (6, 12, 118, 160, 125),  # Still lit.
+    (2, 12, 80, 118, 80),  # In shade.
+    (10, 16, 65, 118, 105),  # Flat light / pale.
+)
+# In a crown's shadow the sand goes grey-pink, and by how much depends on the player's scene, not the clock: at
+# 17:16 one read S 55-84 (V 64-109) beside a road of S ~120; at 17:23 another S 15-30 (V ~82) beside a road of
+# S ~79. Only in the same frame is it always plain: far less saturated than the road the player walks on
+# (`SAND_DUSK_SOIL_S_RATIO` of its median S), red to grey in hue, not too dark to be anything.
+SAND_DUSK_SOIL_S_RATIO = 0.72
+# Under the heaviest crowns (17:18) the road goes nearly black (V ~37, S ~78) and the sand beside it only a little
+# greyer (S ~59) but twice as bright (V ~78): no more saturated than the road and this much brighter counts too.
+SAND_DUSK_SOIL_V_RATIO = 1.6
+SAND_DUSK_GREY_H = (14, 165)  # Hue outside this (wrapping through red) or saturation under the floor below.
+SAND_DUSK_GREY_S_ANY_H = 35
+SAND_DUSK_GREY_V = (60, 130)  # A grey plaza across the road reads V ~150.
+SAND_DUSK_SOIL_BAND = (6, 40)  # Soil this far beside the line (px) is the road under the player...
+SAND_DUSK_SOIL_ROWS = (-260, 220)  # ...over these rows around the feet...
+SAND_DUSK_SOIL_MIN_PX = 400  # ...enough of it to trust its median.
+# From the sun's setting the line in shade reads pale blue like at night, but the sand is the dusk pink, not
+# the night grey: tasks follow the clock (`lighting = "dusk"`), not the line's color.
+DUSK_START_H = 16.95
+DUSK_END_H = 18.0
 
 
 @dataclass(frozen=True)
@@ -148,7 +191,9 @@ class LineLight:
     soil_brown_v_max: int = SOIL_BROWN_V_MAX
     task_day_v_min: int = TASK_DAY_V_MIN
     task_day_s_max: int = TASK_DAY_S[1]
+    task_day_h: tuple[int, int] = TASK_DAY_H
     sun: float | None = None
+    dusk: bool = False  # Between the sun's setting and night: sand by the dusk window whatever the line's color.
 
 
 def game_hour_now(now: datetime | None = None) -> float:
@@ -177,12 +222,32 @@ def line_light(hour: float | None) -> LineLight:
     dim = max(0.0, (SUN_FULL - sun) / SUN_FULL)
     task_v = round(TASK_DAY_V_MIN - (TASK_DAY_V_MIN - TASK_TWILIGHT_V_MIN) * dim)
     task_s = round(TASK_DAY_S[1] + TASK_LOW_SUN_S_RISE * dim)
+    task_h = TASK_DAY_H
+    h = hour % 24.0
+    dusk = DUSK_START_H <= h < DUSK_END_H
+    if SAND_AFTERNOON[0][0] <= h < DUSK_START_H:
+        h_lo, h_hi, task_s, task_v = _sand_afternoon_at(h)
+        task_h = (h_lo, h_hi)
     return LineLight(
         soil_brown_v_max=int(min(255, soil_v)),
         task_day_v_min=int(task_v),
         task_day_s_max=int(min(255, task_s)),
+        task_day_h=(int(task_h[0]), int(task_h[1])),
         sun=sun,
+        dusk=dusk,
     )
+
+
+def _sand_afternoon_at(h: float) -> tuple[int, int, int, int]:
+    """`(H lo, H hi, S max, V min)` of `SAND_AFTERNOON` at `h`, each on the straight line between its rows."""
+    rows = SAND_AFTERNOON
+    for a, b in zip(rows, rows[1:]):
+        if a[0] <= h <= b[0]:
+            t = (h - a[0]) / (b[0] - a[0])
+            lo, hi, s_max, v_min = (int(round(x + (y - x) * t)) for x, y in zip(a[1:], b[1:]))
+            return lo, hi, s_max, v_min
+    _, lo, hi, s_max, v_min = rows[-1]
+    return lo, hi, s_max, v_min
 
 
 _light = LineLight()
@@ -223,7 +288,7 @@ class LineRouteView:
     hidden_ahead: bool  # The leg stops under something else (a tree crown): the road may go on.
     line_px: int
     under_feet: bool = False  # The leg reaches the feet (seen right below the sprite): not walked past its end.
-    lighting: str = "day"  # "night" when the line reads pale blue.
+    lighting: str = "day"  # "night" when the line reads pale blue; "dusk" by the clock (`LineLight.dusk`).
     tiles: tuple[ForwardChopTile, ...] = ()  # Task tiles, `side` relative to the leg.
     leg_rows: int = 0  # Rows the leg was fitted from (a short leg gives a rough `skew_deg`).
     # Rows from the feet down to the first sight of the leg below the sprite (`None`: not seen below it).
@@ -276,7 +341,8 @@ def _segment_line_route_uncached(frame: Frame, light: LineLight) -> tuple[Frame,
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
     hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     whiteish = (sat <= LINE_WHITE_S_MAX) & ((val >= LINE_V_MIN) | ((val >= LINE_SHADE_V_MIN) & (hue < LINE_BLUE_H[0])))
-    blueish = (hue >= LINE_BLUE_H[0]) & (hue <= LINE_BLUE_H[1]) & (sat <= LINE_BLUE_S_MAX) & (val >= LINE_V_MIN)
+    blue_v_min = LINE_DUSK_BLUE_V_MIN if light.dusk else LINE_V_MIN
+    blueish = (hue >= LINE_BLUE_H[0]) & (hue <= LINE_BLUE_H[1]) & (sat <= LINE_BLUE_S_MAX) & (val >= blue_v_min)
     tophat = cv2.morphologyEx(
         val, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (LINE_TOPHAT_KERNEL_PX,) * 2)
     )
@@ -336,19 +402,33 @@ def line_lighting(hsv: Frame, line: Frame) -> str:
     return "night" if sat > LINE_WHITE_S_MAX and LINE_BLUE_H[0] <= hue <= LINE_BLUE_H[1] else "day"
 
 
-def detect_task_tiles(hsv: Frame, lighting: str, light: LineLight | None = None) -> Frame:
-    """`uint8` mask of 原始沙土路 task tiles under the given lighting (HUD and the player sprite removed)."""
+def detect_task_tiles(
+    hsv: Frame, lighting: str, light: LineLight | None = None, *, soil_sv: tuple[float, float] | None = None
+) -> Frame:
+    """`uint8` mask of 原始沙土路 task tiles under the given lighting (HUD and the player sprite removed).
+
+    `soil_sv`: median saturation and brightness of the road under the player, for the dusk grey-pink sand
+    (`SAND_DUSK_SOIL_S_RATIO`, `SAND_DUSK_SOIL_V_RATIO`).
+    """
     h, w = hsv.shape[:2]
     hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     if lighting == "night":
         m = (sat <= TASK_NIGHT_S_MAX) & (val >= TASK_NIGHT_V[0]) & (val <= TASK_NIGHT_V[1])
     else:
         light = light or _light
-        m = (
-            (hue >= TASK_DAY_H[0]) & (hue <= TASK_DAY_H[1])
-            & (sat >= TASK_DAY_S[0]) & (sat <= light.task_day_s_max)
-            & (val >= light.task_day_v_min)
+        windows = SAND_DUSK if light.dusk else (
+            (light.task_day_h[0], light.task_day_h[1], TASK_DAY_S[0], light.task_day_s_max, light.task_day_v_min),
         )
+        m = np.zeros(hue.shape, bool)
+        for h_lo, h_hi, s_lo, s_hi, v_min in windows:
+            m |= (hue >= h_lo) & (hue <= h_hi) & (sat >= s_lo) & (sat <= s_hi) & (val >= v_min)
+        if light.dusk and soil_sv is not None:
+            soil_s, soil_v = soil_sv
+            reddish = (hue <= SAND_DUSK_GREY_H[0]) | (hue >= SAND_DUSK_GREY_H[1]) | (sat <= SAND_DUSK_GREY_S_ANY_H)
+            paler = (sat <= SAND_DUSK_SOIL_S_RATIO * soil_s) | (
+                (sat <= soil_s) & (val >= SAND_DUSK_SOIL_V_RATIO * soil_v)
+            )
+            m |= reddish & paler & (val >= SAND_DUSK_GREY_V[0]) & (val <= SAND_DUSK_GREY_V[1])
     mask = m.astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     mask[build_chop_hud_mask(h, w) > 0] = 0
@@ -453,7 +533,7 @@ def observe_line_route(frame: Frame) -> LineRouteView:
     ox, oy = PLAYER_TILE_CENTER_XY
     line, soil, hsv = segment_line_route(frame)
     line_px = int(np.count_nonzero(line))
-    lighting = line_lighting(hsv, line)
+    lighting = "dusk" if _light.dusk else line_lighting(hsv, line)
     sprite = build_player_sprite_mask(h, w) > 0
     visible = line.copy()
     visible[sprite] = 0
@@ -476,7 +556,7 @@ def observe_line_route(frame: Frame) -> LineRouteView:
     fit = _fit_leg(points, ox, oy)
     if fit is None:
         branches = _find_branches(visible, None, oy, sx0, sx1, sy0, sy1)
-        tiles = _task_tiles(hsv, lighting, None)
+        tiles = _task_tiles(hsv, lighting, None, _soil_sv_near(hsv, soil, line, None))
         # Just turned onto a leg whose near part the sprite covers and a crown the rest: the line straight up
         # the player's column further on still says it goes on.
         resume = _resume_ahead(visible, lambda y: float(ox), oy, sy0 - 1, 0.0)
@@ -594,7 +674,7 @@ def observe_line_route(frame: Frame) -> LineRouteView:
         line_px=line_px,
         under_feet=under_feet,
         lighting=lighting,
-        tiles=_task_tiles(hsv, lighting, leg_x),
+        tiles=_task_tiles(hsv, lighting, leg_x, _soil_sv_near(hsv, soil, line, leg_x)),
         leg_rows=int(leg_rows),
         gap_behind_px=None if first_below is None else float(first_below - oy),
         behind_capped=behind_capped,
@@ -647,9 +727,28 @@ def estimate_route_yaw_deg(frame: Frame) -> float | None:
     return float(math.degrees(0.25 * math.atan2(s4, c)))
 
 
-def _task_tiles(hsv: Frame, lighting: str, leg_x) -> tuple[ForwardChopTile, ...]:
+def _soil_sv_near(hsv: Frame, soil: Frame, line: Frame, leg_x) -> tuple[float, float] | None:
+    """Median (S, V) of the road beside the line around the player's feet; `None` off dusk or too little."""
+    if not _light.dusk:
+        return None
+    h, w = hsv.shape[:2]
     ox, oy = PLAYER_TILE_CENTER_XY
-    mask = detect_task_tiles(hsv, lighting)
+    y0, y1 = max(0, oy + SAND_DUSK_SOIL_ROWS[0]), min(h, oy + SAND_DUSK_SOIL_ROWS[1])
+    ys = np.arange(y0, y1)
+    xs = np.array([leg_x(float(y)) if leg_x is not None else float(ox) for y in ys])[:, None]
+    off = np.abs(np.arange(w)[None, :] - xs)
+    band = (off >= SAND_DUSK_SOIL_BAND[0]) & (off <= SAND_DUSK_SOIL_BAND[1])
+    sel = band & (soil[y0:y1] > 0) & (line[y0:y1] == 0) & (build_player_sprite_mask(h, w)[y0:y1] == 0)
+    if int(np.count_nonzero(sel)) < SAND_DUSK_SOIL_MIN_PX:
+        return None
+    return float(np.median(hsv[y0:y1, :, 1][sel])), float(np.median(hsv[y0:y1, :, 2][sel]))
+
+
+def _task_tiles(
+    hsv: Frame, lighting: str, leg_x, soil_sv: tuple[float, float] | None = None
+) -> tuple[ForwardChopTile, ...]:
+    ox, oy = PLAYER_TILE_CENTER_XY
+    mask = detect_task_tiles(hsv, lighting, soil_sv=soil_sv)
     n, labels, stats, cents = cv2.connectedComponentsWithStats(mask, connectivity=8)
     out: list[ForwardChopTile] = []
     for i in range(1, n):

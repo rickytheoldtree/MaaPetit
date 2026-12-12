@@ -88,6 +88,12 @@ END_ON_TILE_GAP_PX: float = 20.0
 BLIND_PROBE_MAX: int = 3
 PEEK_LEG_MIN_PX: float = 110.0
 LINE_LOST_MAX: int = 2
+# `LINE_LOST_MAX` counts losses in a row; a line seen again between them resets it. Standing where a crown hides
+# the line just ahead (12-12 17:24 run: the leg ran on under a ginkgo), each step forward lost it and each step
+# back found it again, and the walk rocked on until stopped by hand. This many back steps within the last
+# `LINE_LOST_WINDOW_STEPS` steps stop it as well: every logged run that went on fine took at most 4.
+LINE_LOST_WINDOW_STEPS: int = 12
+LINE_LOST_WINDOW_MAX: int = 6
 # A corner seen ahead is remembered and followed by the distance walked: close up, the hood, the axe and a crown
 # over the corner can hide the short stretch of the turning line (12-11 21:04 run: seen 2.4 tiles ahead, lost
 # under the head, the walk went straight on off the route).
@@ -333,6 +339,8 @@ def _light_zh(light: LineLight) -> str:
     clock = f"服务器时间 {total_mins // 60:02d}:{total_mins % 60:02d}"
     if not light.sun:
         return f"{clock}，日照 0"
+    if light.dusk:
+        return f"{clock}，黄昏（沙土砖按夕阳下的橙红和树影里的粉色认，阴影里的淡蓝白线也算）"
     return (
         f"{clock}，日照 {light.sun:.2f}（土路亮度上限 {light.soil_brown_v_max}，"
         f"沙土砖亮度下限 {light.task_day_v_min}，饱和度上限 {light.task_day_s_max}）"
@@ -425,7 +433,7 @@ def run_line_route(
             view = observe(frame)
             runtime.log(f"已将镜头转{_quarter_turn_zh(k_start)}，让白线朝屏幕上方延伸（W 沿路前进）。", detail=True)
         tc._save_trace_snapshot("01_aligned", frame)
-        lighting_zh = "夜间" if view.lighting == "night" else "白天"
+        lighting_zh = {"night": "夜间", "dusk": "黄昏"}.get(view.lighting, "白天")
         runtime.log(
             f"自动砍树已启动（白线路线：耕种土路 + 绿茵场白线，{lighting_zh}，{_light_zh(light)}；"
             f"{tc.chop_plan_zh(chop_hits, chop_interval_s, chop_hold_s)}，长按拾取 {float(pickup_hold_s):.1f}s）。"
@@ -443,6 +451,7 @@ def run_line_route(
         prev_rail_x: float | None = None
         off_line_recoveries = 0
         lost_count = 0
+        lost_back_steps: list[int] = []  # `grid_steps` at each back step after losing the line.
         corner_aligns = 0
         # Road end: its screen row (`dy`) once seen past the line's end, followed by the distance walked while
         # the sprite hides it; `end_confirmed` once a probe step went past it and walked back.
@@ -644,7 +653,9 @@ def run_line_route(
                 continue
             if view.rail_x is None and not corner_here:
                 lost_count += 1
-                if lost_count > LINE_LOST_MAX:
+                lost_back_steps = [s for s in lost_back_steps if s > grid_steps - LINE_LOST_WINDOW_STEPS]
+                lost_back_steps.append(grid_steps)
+                if lost_count > LINE_LOST_MAX or len(lost_back_steps) >= LINE_LOST_WINDOW_MAX:
                     tc._save_trace_snapshot("03_route_end", frame)
                     runtime.log(
                         f"看不到脚下的白线，自动砍树停止（共完成 {trees_chopped} 处砍树点）。"

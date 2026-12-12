@@ -205,6 +205,9 @@ class LineRouteVisionTests(unittest.TestCase):
         self.assertLess(dusk.task_day_v_min, TASK_DAY_V_MIN)  # Sand dims toward sunset.
         self.assertEqual(noon.task_day_s_max, TASK_DAY_S[1])
         self.assertGreaterEqual(line_light(16 + 7 / 60).task_day_s_max, 172)  # ...and deepens: 16:07 S <= 174.
+        self.assertFalse(line_light(16.5).dusk)
+        self.assertTrue(line_light(17.0).dusk)  # The game's sun is down by 17:00.
+        self.assertFalse(line_light(21.0).dusk)
         for hour in [h / 4 for h in range(96)]:
             light = line_light(hour)
             self.assertGreaterEqual(light.soil_brown_v_max, SOIL_BROWN_V_MAX)
@@ -254,6 +257,33 @@ class LineRouteVisionTests(unittest.TestCase):
             self.assertEqual(int(np.count_nonzero(detect_route_line(leaves))), 0)
             set_line_light(LineLight())  # No time (or night): the old ceiling.
             self.assertEqual(int(np.count_nonzero(detect_route_line(sunlit_soil))), 0)
+        finally:
+            set_line_light(LineLight())
+
+    def test_dusk_sand_is_pink_the_yellow_grass_is_not_sand_and_the_shaded_line_reads_blue(self) -> None:
+        # Live 12-12 17:01-17:06: after the game's sun went down the sand turned pink (in shade H ~5, S ~100;
+        # still lit H ~9, S ~140) and the day window caught the yellow flower grass instead (H ~18, S ~145);
+        # the line in shade read pale blue and dim (V ~138), so whole legs were lost.
+        def hsv_bgr(h: int, s: int, v: int) -> tuple[int, int, int]:
+            return tuple(int(c) for c in cv2.cvtColor(np.uint8([[[h, s, v]]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+        frame = np.full((720, 1280, 3), hsv_bgr(59, 146, 42), np.uint8)  # Grass in the evening shade.
+        cv2.rectangle(frame, (OX - 30, 60), (OX + 30, 700), hsv_bgr(5, 130, 45), -1)  # Shaded soil road.
+        cv2.rectangle(frame, (OX - 5, 60), (OX + 5, 700), hsv_bgr(116, 71, 138), -1)  # The line, pale blue.
+        cv2.rectangle(frame, (OX - 138, OY - 120), (OX - 62, OY - 68), hsv_bgr(5, 100, 112), -1)  # Shaded sand.
+        cv2.rectangle(frame, (OX + 62, OY - 120), (OX + 138, OY - 68), hsv_bgr(18, 145, 130), -1)  # Yellow grass.
+        cv2.rectangle(frame, (OX + 62, OY + 40), (OX + 138, OY + 92), hsv_bgr(9, 140, 160), -1)  # Lit sand.
+        # In a crown's shadow (12-12 17:16-17:23): grey-pink, in no fixed window, but far paler than the road.
+        cv2.rectangle(frame, (OX - 138, OY + 40), (OX - 62, OY + 92), hsv_bgr(4, 70, 95), -1)
+        try:
+            set_line_light(line_light(17 + 4 / 60))
+            view = observe_line_route(frame)
+            self.assertEqual(view.lighting, "dusk")
+            self.assertAlmostEqual(view.rail_x, OX, delta=3.0)
+            found = sorted((t.side, t.dy < 0) for t in view.side_tiles())
+            self.assertEqual(found, [("east", False), ("west", False), ("west", True)])  # Not the grass.
+            set_line_light(line_light(15.0))  # By day the same frame shows no line (too dim for white).
+            self.assertIsNone(observe_line_route(frame).rail_x)
         finally:
             set_line_light(LineLight())
 
@@ -308,10 +338,14 @@ def _patched_camera(world: _VirtualTileWorld):
             world.camera_yaw_deg += float(dx) / 17.2
         return True
 
+    # The route reads its light from the server clock: pin it to the world's own (by day, noon), or a run at
+    # the real dusk would look for dusk colors in a noon frame.
+    hour = 23.0 if getattr(world, "lighting", "day") == "night" else 12.0
     with (
         patch("maapetit.agent.navigation.controller.relative_camera", side_effect=_rot_cam),
         patch("maapetit.agent.action.tree_chopping.relative_camera", side_effect=_rot_cam),
         patch("maapetit.agent.action.tree_chopping_line_route.relative_camera", side_effect=_rot_cam),
+        patch("maapetit.agent.action.tree_chopping_line_route.game_hour_now", return_value=hour),
     ):
         yield
 
@@ -433,6 +467,28 @@ class LineRouteLoopTests(unittest.TestCase):
         world = _line_world(_straight_route(), _SPURS, occluded_canopy_cells={(0, -6), (0, -7)})
         res = self._run(world)
         self._assert_done(res, world, 5, (0, -9))
+
+    def test_line_lost_every_other_step_stops_instead_of_rocking_on(self) -> None:
+        # Live 12-12 17:24: a crown hid the line one step ahead; every step forward lost it, every step back
+        # found it, and the run rocked there until stopped by hand. Here every other look finds no line.
+        import maapetit.agent.action.tree_chopping_line_route as route_mod
+        from maapetit.agent.tree_chopping_line import LineRouteView
+
+        real = route_mod.observe_line_route
+        calls = [0]
+
+        def flaky(frame):
+            calls[0] += 1
+            view = real(frame)
+            return LineRouteView(None, None, 0.0, 0.0, (), False, False, 0) if calls[0] > 6 and calls[0] % 2 else view
+
+        world = _line_world(_straight_route(), _SPURS)
+        with patch.object(route_mod, "observe_line_route", side_effect=flaky):
+            res = self._run(world)
+        self.assertFalse(res.succeeded)
+        self.assertEqual(res.stop_reason, "line_lost")
+        self.assertLess(res.grid_steps, 30)
+        self.assertTrue(any("看不到脚下的白线" in m for m in world.logs))
 
     def test_corner_hidden_up_close_next_leg_under_a_crown_and_a_chair_on_the_sand_ahead(self) -> None:
         # Live 12-11 21:04 night run: the right turn showed 2.4 tiles ahead, then the hood, the axe and a crown
