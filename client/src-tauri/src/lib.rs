@@ -360,6 +360,9 @@ pub fn run() {
             commands::maa_core::maa_find_gamescope_instances,
             commands::maa_core::maa_create_instance,
             commands::maa_core::maa_destroy_instance,
+            commands::maa_core::maa_release_controller,
+            commands::window_hold::maa_acquire_window_hold,
+            commands::window_hold::maa_release_window_hold,
             commands::maa_core::maa_connect_controller,
             commands::maa_core::maa_get_connection_status,
             commands::maa_core::maa_load_resource,
@@ -459,7 +462,7 @@ pub fn run() {
             commands::system::get_os,
             commands::system::get_system_info,
             commands::system::get_web_server_port,
-            commands::system::get_local_lan_ip,
+            commands::system::get_web_server_info,
             commands::system::get_webview2_dir,
             // 托盘相关命令
             commands::tray::set_minimize_to_tray,

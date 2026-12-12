@@ -1,5 +1,7 @@
 export default {
   handbook: {
+    advancedIslet: "上級",
+    notVisited: "未訪問",
     "candidateFormula": "候補レシピ",
     "freeCooking": "自由調理",
     "isletTierEstimate": "この島の比率は未確認です。図は一般的な比率です。",
@@ -278,6 +280,14 @@ export default {
       "gotIt": "確認しました"
   },
   aggregator: {
+    reportRiskAction: "通報時の注意",
+    reportRiskBannerTitle: "価格投稿・通報の注意",
+    reportRiskBannerBody: "誤報や虚偽の通報を避けるため、投稿・通報前にゲーム内の最新価格をご確認ください。",
+    reportRiskDialogTitle: "価格通報の注意事項",
+    reportRiskDialogBody: "ここでは注意事項のみを表示し、通報の送信・記録は行いません。異常な価格を通報する際は確認のうえ元サイトの規則に従ってください。",
+    reportRiskTarget: "対象の投稿",
+    reportRiskOpenSite: "元のサイトを開く",
+    reportRiskAcknowledge: "確認しました",
     "tabTitle": "コミュニティ市場",
     "channelsLabel": "市場チャンネル",
     "channels": {
@@ -539,6 +549,9 @@ export default {
       'グローバルショートカット {{combo}} の登録に失敗しました：{{error}}',
     minimizeToTray: '閉じる時にトレイに最小化',
     minimizeToTrayHint: '閉じるボタンをクリックすると、終了せずにシステムトレイに隠れます',
+    releaseWindowWhenIdle: 'アイドル時にゲームウィンドウを切断',
+    releaseWindowWhenIdleHint:
+      'タスク実行中だけゲームウィンドウに接続し、タスク終了後に自動で切断します。ツールホイールや惑星建設などの画面でのフレーム落ちを減らします。',
     autoStart: 'スタートアップ時に起動',
     autoStartHint: 'システム起動時にこのアプリケーションを自動的に起動します',
     autoStartInstance: '起動後に自動実行',
@@ -835,6 +848,26 @@ export default {
   },
 
   // オプションエディタ
+  movementSteps: {
+    hint: '左のハンドルで並べ替えます。上から順に実行します。',
+    drag: 'ドラッグして並べ替え',
+    copy: '複製',
+    summary: '{{count}} ステップ · {{time}} 秒',
+    forward: '前進',
+    backward: '後退',
+    left: '左移動',
+    right: '右移動',
+    wait: '待機',
+    off: '無効',
+    add: '手順を追加',
+    up: '上へ',
+    down: '下へ',
+    remove: '削除',
+    seconds: '秒',
+    direction: '方向',
+    empty: '手順がないため、帰宅後はその場に留まります。',
+    clear: '無効なルートを消去',
+  },
   optionEditor: {
     loadingDescription: '説明を読み込み中...',
     loadedFromFile: 'ローカルファイルから読み込み',
@@ -926,6 +959,12 @@ export default {
     refresh: 'デバイスを更新',
     connect: '接続',
     disconnect: '切断',
+    idleReleased:
+      'ゲームウィンドウとの接続を切りました。タスク開始時に自動で再接続します。',
+    idleStandby: '待機中',
+    idleStandbyHint:
+      'タスクの実行中だけゲームウィンドウに接続し、タスク開始時に自動で接続します。設定でオフにできます。',
+    disconnectBusy: 'タスクの実行中または開始中のため、まだ切断できません。',
     selectDevice: 'デバイスを選択してください',
     selectWindow: 'ウィンドウを選択してください',
     noDevices: 'デバイスが見つかりません',
@@ -1178,6 +1217,12 @@ export default {
   },
 
   webserver: {
+    running: '実行中',
+    notListening: '待受停止中',
+    addressHint: '接続する端末と同じネットワークのアドレスを選択してください。選択はコピーと開く操作にのみ反映されます。',
+    copy: 'コピー',
+    copied: 'コピー済み',
+    open: '開く',
     title: 'Web サーバー',
     enabled: 'Web サーバーを有効化',
     enabledHint: '無効にすると内蔵 Web サーバーは起動しません（再起動後に反映）',
@@ -2095,12 +2140,29 @@ export default {
 
   // 花の交配ワークベンチ
   flowerWorkbench: {
+    capacityReferenceTitle: "16×16 区画の花の上限目安（{{cap}} 株）",
+    capacityReferenceLoad: "負荷 {{load}} / {{limit}}",
+    capacityReferenceFlowers: "{{total}} / {{cap}} 株",
+    capacityReferenceExceeded: "この配置は {{total}} 株で、一区画の目安 {{cap}} 株を超えています。実際の位置を確認し、複数の区画に分けてください。",
     title: '花の交配ワークベンチ',
     subtitle: '全花種の多世代レシピ検索 · 空間＋株数デュアル制約最適配置 · 期待分布試算 · 収集進捗',
     closeAria: '花の交配ワークベンチを閉じる',
     tabRecipes: 'レシピ・逆引き',
     tabSimulator: 'デュアル制約配置計算機',
     tabCollection: '収集進捗',
+    tabBoard: '交配ボード',
+    boardHint: '手持ちの花の数を入力すると、いま交配できる組み合わせが下に表示されます（交配ごとに両親を 1 本ずつ消費、自家交配は 2 本必要）。',
+    boardInventory: '手持ちの花',
+    boardRecommend: 'いま交配できる組み合わせ',
+    boardEmpty: 'まだ交配できる組み合わせがありません。まず在庫を入力してください。',
+    boardClear: 'クリア',
+    boardOwned: '{{count}} 種類選択中',
+    boardCross: '×',
+    boardSelfTimes: '×2',
+    boardSearch: '花を検索',
+    boardOnlyOwned: '入力済みのみ',
+    boardGoSimulate: '配置へ',
+    boardNoMatch: '該当する花がありません',
     baseSeed: '基本の種',
     hybridColor: '交配花色',
     owned: '所持済み',
@@ -2218,6 +2280,7 @@ export default {
 
   // 作物・堆肥プランナーワークベンチ
   cropWorkbench: {
+    recommendationSafetyNote: "推奨配合には余裕分のスコアを加えています。表示閾値と推計には従来の段階ルールを使うため、実際のゲーム内出力をご確認ください。",
     exactFertilizerTier: '目標の袋数にぴったり一致',
     fertilizerTierDiffers: '実際の袋数が目標の {{count}} 袋と異なります',
     title: '作物・堆肥プランナーワークベンチ',
@@ -2314,6 +2377,9 @@ export default {
 
   // 料理レシピワークベンチ
   cookingWorkbench: {
+    pantryExactOnly: "この食材が明示されたレシピのみ",
+    customizedBadge: "カスタマイズ済み",
+    ingredientCost: "材料費 {{price}} コイン",
     title: '料理レシピワークベンチ',
     subtitle: '全 {{count}} 品の料理スタミナ＆バフ検索 · 手持ち食材逆引き · 図鑑収集トラッカー',
     closeAria: '料理レシピワークベンチを閉じる',

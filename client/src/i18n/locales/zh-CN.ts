@@ -1,5 +1,7 @@
 export default {
   handbook: {
+    advancedIslet: "进阶",
+    notVisited: "未探访",
     "candidateFormula": "候选配方",
     "freeCooking": "自由烹饪",
     "isletTierEstimate": "该岛档次未核实，图中为常见比例。",
@@ -278,6 +280,14 @@ export default {
       "gotIt": "知道了"
   },
   aggregator: {
+    reportRiskAction: "虚假举报须知",
+    reportRiskBannerTitle: "菜价上报与举报提示",
+    reportRiskBannerBody: "提交或反馈前请核对游戏内实时菜价，避免误报或虚假举报。",
+    reportRiskDialogTitle: "菜价举报须知",
+    reportRiskDialogBody: "此处仅提供风险提示，不会提交或记录举报。如需反馈异常菜价，请核实后前往原站按其规则操作。",
+    reportRiskTarget: "当前条目",
+    reportRiskOpenSite: "前往原站",
+    reportRiskAcknowledge: "我知道了",
     "tabTitle": "聚合站",
     "channelsLabel": "聚合站频道",
     "channels": {
@@ -537,6 +547,9 @@ export default {
     hotkeysGlobalRegisterFailed: '全局快捷键 {{combo}} 注册失败：{{error}}',
     minimizeToTray: '关闭时最小化到托盘',
     minimizeToTrayHint: '点击关闭按钮时隐藏到系统托盘而非退出程序',
+    releaseWindowWhenIdle: '空闲时断开游戏窗口',
+    releaseWindowWhenIdleHint:
+      '仅在运行任务时连接游戏窗口，任务结束后自动断开，减少工具轮盘、星球建设等界面掉帧。',
     autoStart: '开机自启动',
     autoStartHint: '系统启动时自动运行本程序',
     autoStartInstance: '启动后自动执行',
@@ -825,6 +838,26 @@ export default {
   },
 
   // 选项编辑器
+  movementSteps: {
+    hint: '拖动左侧手柄调整顺序，步骤从上到下执行。',
+    drag: '拖动排序',
+    copy: '复制',
+    summary: '{{count}} 步 · {{time}} 秒',
+    forward: '前进',
+    backward: '后退',
+    left: '左移',
+    right: '右移',
+    wait: '原地等待',
+    off: '关闭',
+    add: '添加步骤',
+    up: '上移',
+    down: '下移',
+    remove: '删除',
+    seconds: '秒',
+    direction: '方向',
+    empty: '暂无步骤，回家后会停在落地点。',
+    clear: '清空无效路线',
+  },
   optionEditor: {
     loadingDescription: '加载描述中...',
     loadedFromFile: '内容来自本地文件',
@@ -911,6 +944,10 @@ export default {
     refresh: '刷新设备',
     connect: '连接',
     disconnect: '断开连接',
+    idleReleased: '已断开游戏窗口，开始任务时会自动重新连接。',
+    idleStandby: '空闲',
+    idleStandbyHint: '空闲时不连接游戏窗口，开始任务时会自动连接。可在「设置 → 通用」关闭。',
+    disconnectBusy: '任务正在运行或开始，暂时无法断开。',
     selectDevice: '请选择设备',
     selectWindow: '请选择窗口',
     noDevices: '未找到设备',
@@ -1154,6 +1191,12 @@ export default {
   },
 
   webserver: {
+    running: '运行中',
+    notListening: '未监听',
+    addressHint: '多地址时可选择与访问设备处于同一网络的地址。选择只影响复制和打开。',
+    copy: '复制',
+    copied: '已复制',
+    open: '打开',
     address: 'Web 服务地址',
     title: 'Web 服务',
     enabled: '启用 Web 服务',
@@ -2065,12 +2108,29 @@ export default {
 
   // 花朵杂交工作台
   flowerWorkbench: {
+    capacityReferenceTitle: "16×16 区块花朵承载参考（上限 {{cap}} 朵）",
+    capacityReferenceLoad: "负载 {{load}} / {{limit}}",
+    capacityReferenceFlowers: "{{total}} / {{cap}} 朵",
+    capacityReferenceExceeded: "当前排阵共 {{total}} 朵，超过单区块参考上限 {{cap}} 朵，请结合实际位置检查并分散摆放。",
     title: '花朵杂交工作台',
     subtitle: '全花系多代配方反查 · 空间+数量双约束最优排阵 · 期望分布估算 · 收集追踪',
     closeAria: '关闭花朵杂交工作台',
     tabRecipes: '配方与反查',
     tabSimulator: '双约束排阵计算器',
     tabCollection: '收集进度',
+    tabBoard: '种花看板',
+    boardHint: '勾上你手头每种花的数量，下面会算出现在能配的组合（每次杂交两个父本各消耗 1 朵，自交需要 2 朵）。',
+    boardInventory: '手头花朵',
+    boardRecommend: '现在能配',
+    boardEmpty: '还没有能配的组合，先把库存填上。',
+    boardClear: '清空',
+    boardOwned: '已选 {{count}} 种',
+    boardCross: '×',
+    boardSelfTimes: '×2',
+    boardSearch: '搜索花种',
+    boardOnlyOwned: '只看已填',
+    boardGoSimulate: '去排阵',
+    boardNoMatch: '没有匹配的花种',
     baseSeed: '基础花种',
     hybridColor: '杂交花色',
     owned: '已拥有',
@@ -2191,6 +2251,7 @@ export default {
 
   // 农作物与堆肥规划工作台
   cropWorkbench: {
+    recommendationSafetyNote: "推荐配方额外预留分数余量；下拉门槛与估算仍沿用现有分档规则，请以游戏实际产出为准。",
     exactFertilizerTier: '恰好达到目标档位',
     fertilizerTierDiffers: '实际产量与目标 {{count}} 袋不同',
     title: '农作物与堆肥规划工作台',
@@ -2287,6 +2348,9 @@ export default {
 
   // 料理食谱工作台
   cookingWorkbench: {
+    pantryExactOnly: "仅看明确指定该食材",
+    customizedBadge: "已自定义",
+    ingredientCost: "材料价 {{price}} 碎钱",
     title: '料理食谱工作台',
     subtitle: '全 {{count}} 道料理体力与 Buff 速查 · 手头食材反查 · 图鉴收集追踪',
     closeAria: '关闭料理食谱工作台',

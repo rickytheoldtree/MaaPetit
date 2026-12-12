@@ -1,5 +1,7 @@
 export default {
   handbook: {
+    advancedIslet: "進階",
+    notVisited: "未探訪",
     "candidateFormula": "候選配方",
     "freeCooking": "自由烹飪",
     "isletTierEstimate": "該島檔次未核實，圖中為常見比例。",
@@ -278,6 +280,14 @@ export default {
       "gotIt": "知道了"
   },
   aggregator: {
+    reportRiskAction: "虛假舉報須知",
+    reportRiskBannerTitle: "菜價上報與舉報提示",
+    reportRiskBannerBody: "提交或回報前請核對遊戲內即時菜價，避免誤報或虛假舉報。",
+    reportRiskDialogTitle: "菜價舉報須知",
+    reportRiskDialogBody: "此處僅提供風險提示，不會提交或記錄舉報。如需回報異常菜價，請核實後前往原站依其規則操作。",
+    reportRiskTarget: "目前條目",
+    reportRiskOpenSite: "前往原站",
+    reportRiskAcknowledge: "我知道了",
     "tabTitle": "聚合站",
     "channelsLabel": "聚合站頻道",
     "channels": {
@@ -537,6 +547,9 @@ export default {
     hotkeysGlobalRegisterFailed: '全域快捷鍵 {{combo}} 註冊失敗：{{error}}',
     minimizeToTray: '關閉時最小化到托盤',
     minimizeToTrayHint: '點選關閉按鈕時隱藏到系統托盤而非退出程式',
+    releaseWindowWhenIdle: '閒置時中斷遊戲視窗',
+    releaseWindowWhenIdleHint:
+      '僅在執行任務時連接遊戲視窗，任務結束後自動中斷，減少工具輪盤、星球建設等介面掉幀。',
     autoStart: '開機自啟動',
     autoStartHint: '系統啟動時自動執行本程式',
     autoStartInstance: '啟動後自動執行',
@@ -826,6 +839,26 @@ export default {
   },
 
   // 選項編輯器
+  movementSteps: {
+    hint: '拖動左側把手調整順序，步驟由上到下執行。',
+    drag: '拖動排序',
+    copy: '複製',
+    summary: '{{count}} 步 · {{time}} 秒',
+    forward: '前進',
+    backward: '後退',
+    left: '左移',
+    right: '右移',
+    wait: '原地等待',
+    off: '關閉',
+    add: '新增步驟',
+    up: '上移',
+    down: '下移',
+    remove: '刪除',
+    seconds: '秒',
+    direction: '方向',
+    empty: '尚無步驟，回家後會停在落地點。',
+    clear: '清除無效路線',
+  },
   optionEditor: {
     loadingDescription: '載入描述中...',
     loadedFromFile: '內容来自本機檔案',
@@ -912,6 +945,10 @@ export default {
     refresh: '重新整理裝置',
     connect: '連接',
     disconnect: '中斷連接',
+    idleReleased: '已中斷遊戲視窗，開始任務時會自動重新連接。',
+    idleStandby: '閒置',
+    idleStandbyHint: '閒置時不連接遊戲視窗，開始任務時會自動連接。可在設定中關閉。',
+    disconnectBusy: '任務正在執行或開始，暫時無法中斷連接。',
     selectDevice: '請選擇裝置',
     selectWindow: '請選擇視窗',
     noDevices: '未找到裝置',
@@ -1155,6 +1192,12 @@ export default {
   },
 
   webserver: {
+    running: '執行中',
+    notListening: '未監聽',
+    addressHint: '有多個位址時，請選擇與存取裝置位於同一網路的位址。選擇只影響複製和開啟。',
+    copy: '複製',
+    copied: '已複製',
+    open: '開啟',
     address: 'Web 服務地址',
     title: 'Web 服務',
     enabled: '啟用 Web 服務',
@@ -2053,12 +2096,29 @@ export default {
 
   // 花朵雜交工作台
   flowerWorkbench: {
+    capacityReferenceTitle: "16×16 區塊花朵承載參考（上限 {{cap}} 朵）",
+    capacityReferenceLoad: "負載 {{load}} / {{limit}}",
+    capacityReferenceFlowers: "{{total}} / {{cap}} 朵",
+    capacityReferenceExceeded: "目前排陣共 {{total}} 朵，超過單區塊參考上限 {{cap}} 朵，請依實際位置檢查並分散擺放。",
     title: '花朵雜交工作台',
     subtitle: '全花系多代配方反查 · 空間＋數量雙約束最佳排陣 · 期望分佈估算 · 收集追蹤',
     closeAria: '關閉花朵雜交工作台',
     tabRecipes: '配方與反查',
     tabSimulator: '雙約束排陣計算器',
     tabCollection: '收集進度',
+    tabBoard: '種花看板',
+    boardHint: '勾選你手邊每種花的數量，下面會算出現在能配的組合（每次雜交兩個父本各消耗 1 朵，自交需要 2 朵）。',
+    boardInventory: '手邊花朵',
+    boardRecommend: '現在能配',
+    boardEmpty: '還沒有能配的組合，先把庫存填上。',
+    boardClear: '清空',
+    boardOwned: '已選 {{count}} 種',
+    boardCross: '×',
+    boardSelfTimes: '×2',
+    boardSearch: '搜尋花種',
+    boardOnlyOwned: '只看已填',
+    boardGoSimulate: '去排陣',
+    boardNoMatch: '沒有符合的花種',
     baseSeed: '基礎花種',
     hybridColor: '雜交花色',
     owned: '已擁有',
@@ -2176,6 +2236,7 @@ export default {
 
   // 農作物與堆肥規劃工作台
   cropWorkbench: {
+    recommendationSafetyNote: "推薦配方額外預留分數餘量；下拉門檻與估算仍沿用現有分檔規則，請以遊戲實際產出為準。",
     exactFertilizerTier: '恰好達到目標檔位',
     fertilizerTierDiffers: '實際產量與目標 {{count}} 袋不同',
     title: '農作物與堆肥規劃工作台',
@@ -2272,6 +2333,9 @@ export default {
 
   // 料理食譜工作台
   cookingWorkbench: {
+    pantryExactOnly: "僅看明確指定該食材",
+    customizedBadge: "已自訂",
+    ingredientCost: "材料價 {{price}} 碎錢",
     title: '料理食譜工作台',
     subtitle: '全 {{count}} 道料理體力與 Buff 速查 · 手邊食材反查 · 圖鑑收集追蹤',
     closeAria: '關閉料理食譜工作台',
